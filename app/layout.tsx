@@ -14,11 +14,11 @@ const description = "The portfolio of Bryan Jhade: thoughtful digital design, fr
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Bryan Jhade B. Ebuan — Aspiring AI Software Engineer", template: "%s — Bryan Jhade B. Ebuan" },
+  title: { default: "Bryan Jhade B. Ebuan — AI-Native Full-Stack Developer", template: "%s — Bryan Jhade B. Ebuan" },
   description,
-  openGraph: { type: "website", siteName: "Bryan Jhade", title: "Bryan Jhade B. Ebuan — Aspiring AI Software Engineer", description },
+  openGraph: { type: "website", siteName: "Bryan Jhade", title: "Bryan Jhade B. Ebuan — AI-Native Full-Stack Developer", description },
   // The share image comes from app/opengraph-image.png and app/twitter-image.png (file conventions).
-  twitter: { card: "summary_large_image", title: "Bryan Jhade B. Ebuan — Aspiring AI Software Engineer", description },
+  twitter: { card: "summary_large_image", title: "Bryan Jhade B. Ebuan — AI-Native Full-Stack Developer", description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
