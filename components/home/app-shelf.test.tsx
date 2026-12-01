@@ -50,15 +50,15 @@ it("gives Omnave a Google Play 'soon' badge (not a link) and a web badge", () =>
 
 it("links Halalan to its case study on this site", () => {
   render(<AppShelf items={items} />);
-  const halalan = screen.getByRole("article", { name: "OSC Halalan 2026" });
+  const halalan = screen.getByRole("article", { name: "OSC Halalan 2025" });
   expect(within(halalan).getByRole("link", { name: /read the case study/i })).toHaveAttribute("href", "/projects/osc-halalan-2026");
 });
 
 it("brings a side card to the top when clicked, and with the arrow keys", () => {
   render(<AppShelf items={items} />);
-  fireEvent.click(screen.getByRole("button", { name: /bring osc halalan 2026 to the top/i }));
-  expect(screen.getByRole("button", { name: /show osc halalan 2026/i })).toHaveAttribute("aria-current", "true");
-  expect(screen.queryByRole("button", { name: /bring osc halalan 2026 to the top/i })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: /bring osc halalan 2025 to the top/i }));
+  expect(screen.getByRole("button", { name: /show osc halalan 2025/i })).toHaveAttribute("aria-current", "true");
+  expect(screen.queryByRole("button", { name: /bring osc halalan 2025 to the top/i })).toBeNull();
   fireEvent.keyDown(screen.getByRole("group", { name: /selected projects/i }), { key: "ArrowRight" });
   expect(screen.getByRole("button", { name: /show omnave/i })).toHaveAttribute("aria-current", "true");
 });

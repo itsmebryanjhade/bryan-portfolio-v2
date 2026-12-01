@@ -9,7 +9,7 @@ export const standouts: ShelfItem[] = [
     blurb: "Turns your notes and PDFs into flashcards and quizzes, then keeps you reviewing until it sticks.",
     gradient: "linear-gradient(140deg, #3b2775 0%, #6a47a8 38%, #c4527a 72%, #f4a04a 100%)",
     logo: "/images/logos/omnave.png",
-    actions: [{ kind: "play-soon" }, { kind: "web", href: getProject("omnave")!.href! }],
+    actions: [{ kind: "web", href: getProject("omnave")!.href! }, { kind: "case", href: "/projects/omnave" }],
   },
   {
     project: getProject("pondopath")!,
@@ -22,7 +22,7 @@ export const standouts: ShelfItem[] = [
   {
     project: getProject("osc-halalan-2026")!,
     meta: "Case study · 800+ voters",
-    blurb: "The voting system my school council ran its election on.",
+    blurb: "The voting system I built for my school council's election, used by 800+ students.",
     gradient: "linear-gradient(140deg, #10173a 0%, #222e66 55%, #9c7a2c 100%)",
     logo: "halalan",
     actions: [{ kind: "case", href: "/projects/osc-halalan-2026" }],

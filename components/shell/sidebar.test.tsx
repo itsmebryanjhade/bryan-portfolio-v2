@@ -33,7 +33,7 @@ describe("Sidebar header", () => {
 
   it("keeps the header clean: just the name, no role line", () => {
     render(<Sidebar onSearch={() => {}} />);
-    expect(screen.queryByText("Aspiring AI Software Engineer")).toBeNull();
+    expect(screen.queryByText("AI-Native Full-Stack Developer")).toBeNull();
   });
 
 
@@ -72,7 +72,7 @@ describe("Sidebar body", () => {
 
   it("shows counts for projects and certifications", () => {
     render(<Sidebar onSearch={() => {}} />);
-    expect(within(screen.getByRole("link", { name: /^Projects/ })).getByText("7")).toBeInTheDocument();
+    expect(within(screen.getByRole("link", { name: /^Projects/ })).getByText("8")).toBeInTheDocument();
     expect(within(screen.getByRole("link", { name: /^Certifications/ })).getByText("13")).toBeInTheDocument();
   });
 

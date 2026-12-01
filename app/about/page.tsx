@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GetInTouch } from "@/components/about/get-in-touch";
+import { ResumeButton } from "@/components/ui/resume-button";
 import { Journey } from "@/components/about/journey";
 import { PhotoSlots } from "@/components/about/photo-slots";
 import { profile } from "@/content/profile";
@@ -43,7 +44,7 @@ export default function AboutPage() {
         <h2 id="about-intro" className="font-serif text-2xl leading-none text-fg">
           {given.join(" ")} <i>{surname}</i>
         </h2>
-        <p className="mt-2 text-xs text-faint">{profile.roleLine}</p>
+        <p className="mt-2 text-sm font-medium text-muted">{profile.roleLine}</p>
         <div className="mt-5 space-y-3 text-[15px] leading-relaxed text-muted">
           <p>
             {profile.intro.map((part, i) =>
@@ -68,6 +69,7 @@ export default function AboutPage() {
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <GetInTouch />
+          <ResumeButton />
           <Link href="/links" className="text-sm text-muted transition-colors duration-150 hover:text-fg">
             Find me online
           </Link>

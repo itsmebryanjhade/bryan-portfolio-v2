@@ -2,7 +2,7 @@ import type { Profile } from "./types";
 
 export const profile: Profile = {
   name: "Bryan Jhade B. Ebuan",
-  roleLine: "Aspiring AI Software Engineer",
+  roleLine: "AI-Native Full-Stack Developer",
   intro: [
     "I'm an aspiring ",
     { pill: "AI software engineer", icon: "sparkles" },
@@ -15,7 +15,7 @@ export const profile: Profile = {
     ", still learning something new every week.",
   ],
   introMore:
-    "Right now I'm building Omnave, an AI study companion that turns course PDFs into study guides, flashcards and practice quizzes you can review even when you're offline.",
+    "Right now I'm building Omnave, a study app that turns your own notes into flashcards, practice quizzes and summaries, saved on your device and ready even when you're offline.",
   status: "Taking on new projects",
   email: "bryanjhade.e@gmail.com",
   socials: [
@@ -28,7 +28,7 @@ export const profile: Profile = {
     {
       year: "2025",
       title: "OSC officer, Halalan",
-      detail: "Helped my school council run its student election on a web voting system more than 800 students used.",
+      detail: "Built the web voting system for my school council's election and monitored it live as more than 800 students voted.",
     },
     {
       year: "2026",

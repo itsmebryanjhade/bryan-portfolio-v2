@@ -55,7 +55,7 @@ export function SanXLogo({ className }: { className?: string }) {
   );
 }
 
-/** OSC Halalan 2026 mark: a checked ballot dropping into a ballot box. Navy and gold. */
+/** OSC Halalan 2025 mark: a checked ballot dropping into a ballot box. Navy and gold. */
 export function HalalanLogo({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">

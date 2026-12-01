@@ -183,8 +183,6 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project || !project.hasDetail) notFound();
-  // Omnave brings its own phone screens below.
-  const custom = project.slug === "omnave";
   const all = getProjects().filter((p) => p.hasDetail);
   const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.length];
 
@@ -207,7 +205,7 @@ export default async function ProjectPage({ params }: Props) {
         <Facts project={project} />
       </header>
 
-      {!custom && <Stage project={project} />}
+      <Stage project={project} />
 
       <Part id="overview-title" title="What it is">
         <p className="font-serif text-[22px] leading-[1.45] text-fg/90">{project.description}</p>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
+import { ResumeButton } from "@/components/ui/resume-button";
 import { StreakStatus, type Activity } from "./streak-status";
 import { Tilt } from "./tilt";
 import { profile } from "@/content/profile";
@@ -70,7 +71,7 @@ export function Hero({ activity = null }: { activity?: Activity | null }) {
         <h1 className="font-serif text-[36px] leading-[1.02] tracking-tight text-fg">
           {given.join(" ")} <em>{surname}</em>
         </h1>
-        <p className="mt-1 text-[14px] text-faint">{profile.roleLine}</p>
+        <p className="mt-2 text-[16px] font-medium text-muted">{profile.roleLine}</p>
         <div className="mt-7 max-h-[8rem] overflow-hidden" style={fade}>
           <p className="text-[15px] leading-7 text-muted">
             {profile.intro.map((part, i) =>
@@ -85,18 +86,21 @@ export function Hero({ activity = null }: { activity?: Activity | null }) {
             {profile.introMore}
           </p>
         </div>
-        <Link
-          href="/about"
-          className="group/more mt-2 inline-flex items-center gap-1.5 text-sm text-muted transition-colors duration-150 hover:text-fg"
-        >
-          <ArrowDown
-            size={14}
-            strokeWidth={1.6}
-            aria-hidden="true"
-            className="transition-transform duration-200 group-hover/more:translate-y-0.5 motion-reduce:transition-none"
-          />
-          More about me
-        </Link>
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <ResumeButton />
+          <Link
+            href="/about"
+            className="group/more inline-flex items-center gap-1.5 text-sm text-muted transition-colors duration-150 hover:text-fg"
+          >
+            <ArrowDown
+              size={14}
+              strokeWidth={1.6}
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover/more:translate-y-0.5 motion-reduce:transition-none"
+            />
+            More about me
+          </Link>
+        </div>
       </div>
     </section>
   );

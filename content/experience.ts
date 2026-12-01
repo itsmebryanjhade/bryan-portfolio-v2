@@ -35,10 +35,9 @@ export const experience: Experience[] = [
     org: "OSC Halalan",
     period: "2025",
     points: [
-      "As a student council officer, helped run my school's student election on a web-based voting system.",
+      "As a student council officer, designed and built the web voting system for my school's student election, replacing a Google Forms vote and manual tally.",
       "The system handled the whole flow: student voter verification first, then the digital ballot.",
-      "More than 800 students cast their votes through it in the school computer lab.",
-      "Worked with my council team on election day to keep voting smooth and orderly.",
+      "Monitored it live on election day as more than 800 students voted in the school computer lab, with no system errors or crashes.",
     ],
   },
 ];

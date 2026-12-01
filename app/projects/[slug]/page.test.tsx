@@ -24,7 +24,7 @@ const params = (slug: string) => ({ params: Promise.resolve({ slug }) });
 describe("project detail page", () => {
   it("statically generates a page for every project", () => {
     expect(generateStaticParams().map((p) => p.slug).sort()).toEqual(
-      ["framori", "kisap", "omnave", "osc-halalan-2026", "pondopath", "throwback-ph", "wholeturn"],
+      ["framori", "kisap", "omnave", "osc-halalan-2026", "pondopath", "tapik", "throwback-ph", "wholeturn"],
     );
   });
 
@@ -56,19 +56,21 @@ describe("project detail page", () => {
     expect(screen.getByRole("article").style.getPropertyValue("--font-newsreader")).toBe("Instrument Serif");
   });
 
-  it("renders Omnave with the Play Store note and no link for it", async () => {
+  it("renders Omnave as the notes-to-flashcards web app, with its flow", async () => {
     render(await ProjectPage(params("omnave")));
     expect(screen.getByRole("heading", { level: 1, name: "Omnave" })).toBeInTheDocument();
-    expect(screen.getByText("Play Store: coming soon")).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /play store/i })).toBeNull();
-    expect(screen.getByRole("button", { name: /Study guide/ })).toBeInTheDocument();
+    expect(screen.getByText(/installs from the browser/)).toBeInTheDocument();
+    expect(screen.queryByText(/play store/i)).toBeNull();
+    expect(screen.getByRole("button", { name: /Make flashcards/ })).toBeInTheDocument();
   });
 
   it("renders Halalan with the known facts", async () => {
     render(await ProjectPage(params("osc-halalan-2026")));
-    expect(screen.getByText(/student council/)).toBeInTheDocument();
+    expect(screen.getAllByText(/student council/).length).toBeGreaterThan(0);
     expect(screen.queryByText(/HUMSS|Odizee/)).toBeNull();
-    expect(screen.getByText("Team project")).toBeInTheDocument();
+    // The council ran the election; Bryan built the whole system.
+    expect(screen.getByText("Solo")).toBeInTheDocument();
+    expect(screen.getByText(/built the whole system/)).toBeInTheDocument();
   });
 
   it("generateMetadata uses the project title", async () => {

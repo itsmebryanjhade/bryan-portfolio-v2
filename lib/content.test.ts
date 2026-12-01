@@ -17,22 +17,23 @@ import {
 const pub = (p: string) => join(process.cwd(), "public", p);
 
 describe("projects", () => {
-  it("has 7 projects with unique slugs in the §6.6 order", () => {
+  it("has 8 projects with unique slugs in the §6.6 order", () => {
     const slugs = getProjects().map((p) => p.slug);
-    expect(slugs).toHaveLength(7);
-    expect(new Set(slugs).size).toBe(7);
-    expect(slugs).toEqual(["omnave", "osc-halalan-2026", "pondopath", "throwback-ph", "wholeturn", "kisap", "framori"]);
+    expect(slugs).toHaveLength(8);
+    expect(new Set(slugs).size).toBe(8);
+    expect(slugs).toEqual(["omnave", "osc-halalan-2026", "pondopath", "tapik", "throwback-ph", "wholeturn", "kisap", "framori"]);
   });
   it("features omnave, osc-halalan-2026, pondopath", () => {
     expect(getFeaturedProjects().map((p) => p.slug)).toEqual(["omnave", "osc-halalan-2026", "pondopath"]);
   });
   it("only lists stacks that are known", () => {
-    expect(getProject("omnave")?.stack).toEqual(["Next.js", "Supabase"]);
+    // Omnave's stack as listed in its README.
+    expect(getProject("omnave")?.stack).toEqual(["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "IndexedDB", "Gemini", "Groq", "Inngest", "Resend", "Vercel"]);
     expect(getProject("pondopath")?.stack).toEqual([]);
     expect(getProject("osc-halalan-2026")?.stack).toEqual([]);
   });
   it("has a detail page for every project", () => {
-    expect(getProjects().filter((p) => p.hasDetail).map((p) => p.slug)).toEqual(["omnave", "osc-halalan-2026", "pondopath", "throwback-ph", "wholeturn", "kisap", "framori"]);
+    expect(getProjects().filter((p) => p.hasDetail).map((p) => p.slug)).toEqual(["omnave", "osc-halalan-2026", "pondopath", "tapik", "throwback-ph", "wholeturn", "kisap", "framori"]);
   });
   it("returns undefined for an unknown slug", () => {
     expect(getProject("nope")).toBeUndefined();
@@ -63,11 +64,11 @@ describe("credentials", () => {
 
 describe("derived values", () => {
   it("computes stats", () => {
-    expect(getStats().map((s) => s.value)).toEqual(["7", "13", "2026"]);
+    expect(getStats().map((s) => s.value)).toEqual(["8", "13", "2026"]);
     expect(getStats().map((s) => s.label)).toEqual(["Projects shipped", "Credentials", "Started BSIT"]);
   });
   it("computes nav counts", () => {
-    expect(getNavCounts()).toEqual({ projects: 7, certifications: 13 });
+    expect(getNavCounts()).toEqual({ projects: 8, certifications: 13 });
   });
   it("detects empty lists", () => {
     expect(isEmpty([])).toBe(true);
