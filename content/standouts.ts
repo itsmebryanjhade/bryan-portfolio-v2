@@ -13,11 +13,11 @@ export const standouts: ShelfItem[] = [
   },
   {
     project: getProject("pondopath")!,
-    meta: "Live · First hackathon",
+    meta: "Live · Hackathon final round",
     blurb: "A 30-day cash plan for small Philippine B2B teams.",
     gradient: "linear-gradient(140deg, #0e3527 0%, #1e5341 55%, #5f8f78 100%)",
     logo: "/images/logos/pondopath-mark.png",
-    actions: [{ kind: "web", href: getProject("pondopath")!.href! }],
+    actions: [{ kind: "web", href: getProject("pondopath")!.href! }, { kind: "case", href: "/projects/pondopath" }],
   },
   {
     project: getProject("osc-halalan-2026")!,
@@ -28,3 +28,15 @@ export const standouts: ShelfItem[] = [
     actions: [{ kind: "case", href: "/projects/osc-halalan-2026" }],
   },
 ];
+
+const tapik: ShelfItem = {
+  project: getProject("tapik")!,
+  meta: "Live · Team hackathon",
+  blurb: "A daily check-in for people who live alone. One tap a day; if you go quiet, the people nearest you find out.",
+  gradient: "linear-gradient(140deg, #04333a 0%, #06525c 55%, #c08a1e 100%)",
+  logo: "/images/logos/tapik.png",
+  actions: [{ kind: "web", href: getProject("tapik")!.href! }, { kind: "case", href: "/projects/tapik" }],
+};
+
+/** Home page deck: the standouts plus Tapik, whose card the Projects page shows under Team builds instead. */
+export const homeCards: ShelfItem[] = [standouts[0], standouts[1], tapik, standouts[2]];

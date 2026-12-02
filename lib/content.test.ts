@@ -1,3 +1,4 @@
+import { homeCards, standouts } from "@/content/standouts";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -26,6 +27,11 @@ describe("projects", () => {
   it("features omnave, osc-halalan-2026, pondopath", () => {
     expect(getFeaturedProjects().map((p) => p.slug)).toEqual(["omnave", "osc-halalan-2026", "pondopath"]);
   });
+  it("shows Tapik in the home deck but not among the Projects page standouts", () => {
+    expect(homeCards.map((c) => c.project.slug)).toEqual(["omnave", "pondopath", "tapik", "osc-halalan-2026"]);
+    expect(standouts.map((c) => c.project.slug)).not.toContain("tapik");
+    for (const c of homeCards) if (c.logo.startsWith("/")) expect(existsSync(pub(c.logo)), c.logo).toBe(true);
+  });
   it("only lists stacks that are known", () => {
     // Omnave's stack as listed in its README.
     expect(getProject("omnave")?.stack).toEqual(["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "IndexedDB", "Gemini", "Groq", "Inngest", "Resend", "Vercel"]);
@@ -47,7 +53,7 @@ describe("projects", () => {
 
 describe("credentials", () => {
   it("counts certifications plus unmatched badges", () => {
-    expect(getCredentialCount()).toBe(13);
+    expect(getCredentialCount()).toBe(14);
   });
   it("links every badge.certification to a real certification", () => {
     const slugs = certifications.map((c) => c.slug);
@@ -64,11 +70,11 @@ describe("credentials", () => {
 
 describe("derived values", () => {
   it("computes stats", () => {
-    expect(getStats().map((s) => s.value)).toEqual(["8", "13", "2026"]);
+    expect(getStats().map((s) => s.value)).toEqual(["8", "14", "2026"]);
     expect(getStats().map((s) => s.label)).toEqual(["Projects shipped", "Credentials", "Started BSIT"]);
   });
   it("computes nav counts", () => {
-    expect(getNavCounts()).toEqual({ projects: 8, certifications: 13 });
+    expect(getNavCounts()).toEqual({ projects: 8, certifications: 14 });
   });
   it("detects empty lists", () => {
     expect(isEmpty([])).toBe(true);

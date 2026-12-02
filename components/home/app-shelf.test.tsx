@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 
 vi.mock("next/image", () => ({
@@ -79,4 +79,43 @@ it("swipes through the hand on touch", () => {
   fireEvent.pointerDown(hand, { pointerType: "touch", clientX: 300 });
   fireEvent.pointerUp(hand, { pointerType: "touch", clientX: 200 });
   expect(screen.getByRole("button", { name: /show pondopath/i })).toHaveAttribute("aria-current", "true");
+});
+
+it("loops on its own, waits while the mouse is on it, and doesn't open a card on hover", () => {
+  vi.useFakeTimers();
+  try {
+    render(<AppShelf items={items} />);
+    const current = () => screen.getByRole("button", { current: true }).getAttribute("aria-label");
+    const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+    wait(100); // the entrance settles
+    wait(5500);
+    expect(current()).toMatch(/pondopath/i);
+    fireEvent.mouseEnter(screen.getByRole("article", { name: "OSC Halalan 2025" }));
+    fireEvent.pointerEnter(screen.getByRole("article", { name: "OSC Halalan 2025" }), { pointerType: "mouse" });
+    wait(20000);
+    expect(current()).toMatch(/pondopath/i);
+    fireEvent.mouseLeave(screen.getByRole("group", { name: /selected projects/i }).parentElement!);
+    wait(5500);
+    expect(current()).toMatch(/halalan/i);
+    wait(5500);
+    expect(current()).toMatch(/omnave/i);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it("gives each of the four home cards its own place, none hidden", async () => {
+  const { homeCards } = await import("@/content/standouts");
+  // Reduced motion settles the deck straight away, so the poses are the final ones.
+  vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+  render(<AppShelf items={homeCards} />);
+  const cards = screen.getAllByRole("article");
+  expect(cards).toHaveLength(4);
+  // Phone deck: four different places. Laptop row: exactly one card open.
+  await waitFor(() => expect(new Set(cards.map((c) => c.style.getPropertyValue("--pose-deck"))).size).toBe(4));
+  const open = () => cards.filter((c) => c.style.getPropertyValue("--w") === "var(--open)").map((c) => c.getAttribute("aria-label"));
+  expect(open()).toEqual(["Omnave"]);
+  fireEvent.click(screen.getByRole("button", { name: /show tapik/i }));
+  expect(open()).toEqual(["Tapik"]);
+  vi.unstubAllGlobals();
 });

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: "Certificates and badges earned by Bryan Jhade.",
 };
 
-const topics: Certification["topic"][] = ["AI", "Computer science", "Game development"];
+const topics: Certification["topic"][] = ["AI", "Hackathon", "Computer science", "Game development"];
 const slug = (s: string) => `certs-${s.replace(/\W+/g, "-").toLowerCase()}`;
 const count = (n: number) => String(n).padStart(2, "0");
 

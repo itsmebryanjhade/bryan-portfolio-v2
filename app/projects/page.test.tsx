@@ -25,9 +25,11 @@ it("shows the three standouts as gradient cards, then lists the rest", () => {
     expect(within(solo).getByRole("link", { name })).toBeInTheDocument();
   }
   expect(within(solo).getAllByText("School project")).toHaveLength(2);
-  // Tapik was a team hackathon entry (Bryan built the whole app), so it's listed under Team builds.
+  // Tapik was a team hackathon entry (Bryan built the whole app), so its card sits under Team builds.
   const team = screen.getByRole("region", { name: "Team builds" });
-  expect(within(team).getByRole("link", { name: /tapik/i })).toBeInTheDocument();
+  expect(within(team).getByText("01")).toBeInTheDocument();
+  expect(within(team).getByRole("link", { name: "Tapik: project details" })).toHaveAttribute("href", "/projects/tapik");
+  expect(within(team).getByRole("link", { name: /the web/i })).toHaveAttribute("href", "https://tapik.sanx.dev/");
   expect(within(solo).queryByRole("link", { name: /tapik/i })).toBeNull();
 });
 

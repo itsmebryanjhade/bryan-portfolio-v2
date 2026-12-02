@@ -44,7 +44,7 @@ export const profile: Profile = {
     {
       year: "Nov 2026",
       title: "First hackathon, solo",
-      detail: "Built PondoPath on my own, a 30-day cash plan for small Philippine B2B teams, and demoed it to business owners.",
+      detail: "Built PondoPath on my own, a 30-day cash plan for small Philippine B2B teams, and demoed it in the final round to business owners.",
     },
   ],
   education: [

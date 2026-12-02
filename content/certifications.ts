@@ -26,6 +26,18 @@ const all: Certification[] = [
     note: "Verified course badge",
   },
   {
+    slug: "build-off-hackathon",
+    title: "Build-Off Hackathon: Final Round",
+    issuer: "IoT Conference Philippines / 1st AI Philippine Expo",
+    year: "2026",
+    image: "/images/build-off-hackathon-certificate.webp",
+    imageAlt: "Build-Off Hackathon, Business Edition, final round participation certificate awarded to Bryan Jhade Ebuan",
+    pdf: "/certificates/bryan-ebuan-build-off-hackathon.pdf",
+    topic: "Hackathon",
+    featured: false,
+    note: "Business Edition. Certificate of participation",
+  },
+  {
     slug: "linux-unhatched",
     title: "Linux Unhatched",
     issuer: "Cisco Networking Academy / DICT–ITU",

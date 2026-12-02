@@ -3,7 +3,7 @@ import { Hero } from "@/components/home/hero";
 import { NowStrip } from "@/components/home/now-strip";
 import Link from "next/link";
 import { AppShelf } from "@/components/home/app-shelf";
-import { standouts as featured } from "@/content/standouts";
+import { homeCards as featured } from "@/content/standouts";
 import { BlogList } from "@/components/home/blog-list";
 import { ExperienceList } from "@/components/home/experience-list";
 import { StackRows } from "@/components/home/stack-rows";

@@ -64,6 +64,14 @@ describe("project detail page", () => {
     expect(screen.getByRole("button", { name: /Make flashcards/ })).toBeInTheDocument();
   });
 
+  it("shows PondoPath's hackathon certificate, and none on projects without one", async () => {
+    render(await ProjectPage(params("pondopath")));
+    expect(screen.getByRole("button", { name: "View Build-Off Hackathon: Final Round" })).toBeInTheDocument();
+    cleanup();
+    render(await ProjectPage(params("kisap")));
+    expect(screen.queryByRole("heading", { name: "Certificate" })).toBeNull();
+  });
+
   it("renders Halalan with the known facts", async () => {
     render(await ProjectPage(params("osc-halalan-2026")));
     expect(screen.getAllByText(/student council/).length).toBeGreaterThan(0);

@@ -56,7 +56,7 @@ export const projects: Project[] = [
     title: "PondoPath",
     tagline: "Cash-flow action planner",
     description:
-      "A cash-flow action planner for small Philippine B2B teams. It turns unpaid invoices, payment promises and upcoming expenses into one 30-day cash plan. Built solo at my first hackathon (Product Business Edition build-off).",
+      "A cash-flow action planner for small Philippine B2B teams. It turns unpaid invoices, payment promises and upcoming expenses into one 30-day cash plan. Built solo at my first hackathon, and presented in the final round of the Build-Off Hackathon (Business Edition) at the IoT Conference 2026 and 1st AI Philippine Expo.",
     year: "2026",
     status: "Live",
     kind: "Hackathon",
@@ -74,6 +74,7 @@ export const projects: Project[] = [
       "Compares what happens if a payment slips, without touching real records.",
       "Drafts reminders the owner edits and approves before anything is sent.",
     ],
+    certification: "build-off-hackathon",
     role: "I handled all of it myself, from the product idea and design to the build and a live site.",
   },
   {

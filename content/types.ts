@@ -20,6 +20,8 @@ export type Project = {
   note?: string;
   /** Detail page: what someone can do with it, one short line each. */
   highlights?: string[];
+  /** Detail page: the `Certification.slug` of a certificate earned with this project. */
+  certification?: string;
   /** Detail page: who built it and how, in a sentence or two. */
   role?: string;
 };
@@ -35,7 +37,7 @@ export type Certification = {
   /** Hide from the site without deleting it (set back to false to show it again). */
   hidden?: boolean;
   /** Groups the certifications page. */
-  topic: "AI" | "Computer science" | "Game development";
+  topic: "AI" | "Hackathon" | "Computer science" | "Game development";
   featured: boolean;
   note?: string;
 };

@@ -4,10 +4,12 @@ import Link from "next/link";
 import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
+import { CertGrid } from "@/components/certs/cert-grid";
 import { HalalanCaseStudy } from "@/components/projects/halalan-case-study";
 import { OmnaveDossier } from "@/components/projects/omnave-dossier";
 import { StatusDot } from "@/components/ui/status-dot";
 import { ToolTile } from "@/components/ui/tool-tile";
+import { certifications } from "@/content/certifications";
 import type { Project } from "@/content/types";
 import { getProject, getProjects } from "@/lib/content";
 import { PAGE_FRAME } from "@/components/ui/page-frame";
@@ -183,6 +185,7 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project || !project.hasDetail) notFound();
+  const cert = certifications.find((c) => c.slug === project.certification);
   const all = getProjects().filter((p) => p.hasDetail);
   const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.length];
 
@@ -210,6 +213,15 @@ export default async function ProjectPage({ params }: Props) {
       <Part id="overview-title" title="What it is">
         <p className="font-serif text-[22px] leading-[1.45] text-fg/90">{project.description}</p>
       </Part>
+
+      {cert && (
+        <Part id="certificate-title" title="Certificate">
+          {/* One certificate, so it gets a full-width card instead of a third of the grid. */}
+          <div className="max-w-sm [&_ul]:grid-cols-1">
+            <CertGrid certs={[cert]} />
+          </div>
+        </Part>
+      )}
 
       {project.highlights && (
         <Part id="highlights-title" title="What it does">

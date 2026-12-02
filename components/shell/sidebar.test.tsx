@@ -73,7 +73,7 @@ describe("Sidebar body", () => {
   it("shows counts for projects and certifications", () => {
     render(<Sidebar onSearch={() => {}} />);
     expect(within(screen.getByRole("link", { name: /^Projects/ })).getByText("8")).toBeInTheDocument();
-    expect(within(screen.getByRole("link", { name: /^Certifications/ })).getByText("13")).toBeInTheDocument();
+    expect(within(screen.getByRole("link", { name: /^Certifications/ })).getByText("14")).toBeInTheDocument();
   });
 
   it("marks the current section for nested paths", () => {

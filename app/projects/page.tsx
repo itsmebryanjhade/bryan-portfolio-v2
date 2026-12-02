@@ -4,8 +4,8 @@ import Link from "next/link";
 import { StatusDot } from "@/components/ui/status-dot";
 import type { Project } from "@/content/types";
 import { getProjects } from "@/lib/content";
-import { ShelfCard } from "@/components/home/app-shelf";
-import { standouts } from "@/content/standouts";
+import { ShelfCard, type ShelfItem } from "@/components/home/app-shelf";
+import { homeCards, standouts } from "@/content/standouts";
 import { PAGE_FRAME } from "@/components/ui/page-frame";
 import { BackButton } from "@/components/ui/back-button";
 import { Morph } from "@/components/ui/morph";
@@ -72,27 +72,39 @@ function ProjectRow({ project }: { project: Project }) {
   );
 }
 
-function Group({ id, label, items }: { id: string; label: string; items: Project[] }) {
+/** A titled section: gradient cards first, then plain rows for the projects without a card. */
+function Group({ id, label, cards = [], items = [] }: { id: string; label: string; cards?: ShelfItem[]; items?: Project[] }) {
   return (
     <section aria-labelledby={id} className="mt-12">
       <div className="mb-3 flex items-baseline justify-between">
         <h2 id={id} className="text-xs text-faint">
           {label}
         </h2>
-        <span className="font-mono text-[11px] text-faint">{count(items.length)}</span>
+        <span className="font-mono text-[11px] text-faint">{count(cards.length + items.length)}</span>
       </div>
-      <ul className="list-none border-b border-border p-0">
-        {items.map((p) => (
-          <ProjectRow key={p.slug} project={p} />
-        ))}
-      </ul>
+      {cards.length > 0 && (
+        <ul className="m-0 grid list-none gap-4 p-0">
+          {cards.map((item) => (
+            <li key={item.project.slug} aria-label={item.project.title}>
+              <ShelfCard item={item} front banner />
+            </li>
+          ))}
+        </ul>
+      )}
+      {items.length > 0 && (
+        <ul className="list-none border-b border-border p-0">
+          {items.map((p) => (
+            <ProjectRow key={p.slug} project={p} />
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
 
 export default function ProjectsPage() {
-  const standoutSlugs = new Set(standouts.map((s) => s.project.slug));
-  const rest = getProjects().filter((p) => !standoutSlugs.has(p.slug));
+  const carded = new Set(homeCards.map((c) => c.project.slug));
+  const rest = getProjects().filter((p) => !carded.has(p.slug));
   return (
     <div className={PAGE_FRAME}>
       <BackButton />
@@ -101,23 +113,9 @@ export default function ProjectsPage() {
       </h1>
       <p className="mt-3 text-sm text-muted">Apps I build on my own, and the ones I built with a team.</p>
 
-      <section aria-labelledby="projects-standouts" className="mt-12">
-        <div className="mb-3 flex items-baseline justify-between">
-          <h2 id="projects-standouts" className="text-xs text-faint">
-            Standouts
-          </h2>
-          <span className="font-mono text-[11px] text-faint">{count(standouts.length)}</span>
-        </div>
-        <ul className="m-0 grid list-none gap-4 p-0">
-          {standouts.map((item) => (
-            <li key={item.project.slug} aria-label={item.project.title}>
-              <ShelfCard item={item} front banner />
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Group id="projects-standouts" label="Standouts" cards={standouts} />
+      <Group id="projects-team" label="Team builds" cards={homeCards.filter((c) => c.project.team)} items={rest.filter((p) => p.team)} />
       <Group id="projects-personal" label="Solo builds" items={rest.filter((p) => !p.team)} />
-      {rest.some((p) => p.team) && <Group id="projects-team" label="Team builds" items={rest.filter((p) => p.team)} />}
     </div>
   );
 }

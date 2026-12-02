@@ -21,13 +21,13 @@ export const experience: Experience[] = [
   },
   {
     role: "Solo builder, first hackathon",
-    org: "Product Business Edition build-off",
+    org: "Build-Off Hackathon, Business Edition",
     period: "2026",
     points: [
       "Joined my first hackathon as a first-year student, to learn how these events work from the inside.",
       "Built my submission, PondoPath, on my own while most competitors worked in teams.",
       "PondoPath turns unpaid invoices, payment promises and upcoming expenses into one 30-day cash plan for small Philippine B2B teams.",
-      "Presented and demoed it to business owners and fellow builders, followed by a five-minute Q&A.",
+      "Presented and demoed it in the final round to business owners and fellow builders, followed by a five-minute Q&A.",
     ],
   },
   {

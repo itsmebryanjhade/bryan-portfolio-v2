@@ -10,11 +10,11 @@ import CertificationsPage from "./page";
 
 afterEach(cleanup);
 
-it("lists 5 certificates that open in an in-page viewer, with no PDF links", () => {
+it("lists 6 certificates that open in an in-page viewer, with no PDF links", () => {
   render(<CertificationsPage />);
   expect(screen.queryAllByRole("link").filter((a) => a.getAttribute("href")?.endsWith(".pdf"))).toHaveLength(0);
   const buttons = screen.getAllByRole("button", { name: /^view /i });
-  expect(buttons).toHaveLength(5);
+  expect(buttons).toHaveLength(6);
   fireEvent.click(buttons[0]);
   expect(screen.getByRole("dialog")).toBeInTheDocument();
 });
@@ -30,6 +30,7 @@ it("groups certificates by topic with one h1", () => {
   expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
     "AI",
+    "Hackathon",
     "Computer science",
     "Game development",
     "Google AI course badges",
