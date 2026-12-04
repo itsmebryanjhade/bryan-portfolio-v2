@@ -11,6 +11,7 @@ import { BackButton } from "@/components/ui/back-button";
 export const metadata: Metadata = {
   title: "About",
   description: "About Bryan Jhade: bio, journey, education and contact.",
+  alternates: { canonical: "/about" },
 };
 
 const count = (n: number) => String(n).padStart(2, "0");

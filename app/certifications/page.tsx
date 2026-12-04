@@ -10,6 +10,7 @@ import { CertGrid } from "@/components/certs/cert-grid";
 export const metadata: Metadata = {
   title: "Certifications",
   description: "Certificates and badges earned by Bryan Jhade.",
+  alternates: { canonical: "/certifications" },
 };
 
 const topics: Certification["topic"][] = ["AI", "Hackathon", "Computer science", "Game development"];

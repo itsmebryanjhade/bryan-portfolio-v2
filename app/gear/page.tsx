@@ -8,6 +8,7 @@ import { BackButton } from "@/components/ui/back-button";
 export const metadata: Metadata = {
   title: "Gear",
   description: "The laptop, monitor, keyboard and desk setup Bryan Jhade builds with.",
+  alternates: { canonical: "/gear" },
 };
 
 export default function GearPage() {

@@ -10,7 +10,8 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = JetBrains_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], style: ["normal", "italic"] });
 
-const description = "The portfolio of Bryan Jhade: thoughtful digital design, front-end craft, and creative technology.";
+const description =
+  "Bryan Jhade B. Ebuan is an AI-native full-stack developer and BS IT student in the Philippines, building web apps, AI tools and study apps like Omnave.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

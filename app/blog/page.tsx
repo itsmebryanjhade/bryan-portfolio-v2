@@ -8,6 +8,7 @@ import { BackButton } from "@/components/ui/back-button";
 export const metadata: Metadata = {
   title: "Blog",
   description: "Writing by Bryan Jhade.",
+  alternates: { canonical: "/blog" },
 };
 
 export default function BlogPage() {

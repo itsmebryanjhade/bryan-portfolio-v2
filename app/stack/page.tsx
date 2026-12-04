@@ -8,6 +8,7 @@ import { ToolTile } from "@/components/ui/tool-tile";
 export const metadata: Metadata = {
   title: "Stack",
   description: "Languages, frameworks and tools Bryan Jhade builds with.",
+  alternates: { canonical: "/stack" },
 };
 
 const categories: StackItem["category"][] = ["Languages", "Frontend", "Backend & data", "AI", "Tools"];

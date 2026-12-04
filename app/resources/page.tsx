@@ -11,6 +11,7 @@ import { BackButton } from "@/components/ui/back-button";
 export const metadata: Metadata = {
   title: "Resources",
   description: "Courses, videos, documentation and agent skills connected to Bryan Jhade's learning and development workflow.",
+  alternates: { canonical: "/resources" },
 };
 
 /** "https://www.youtube.com/@Fireship" -> "youtube.com" */

@@ -15,12 +15,29 @@ import { getCredentialCount, getFeaturedCertifications } from "@/lib/content";
 import { PAGE_FRAME } from "@/components/ui/page-frame";
 import { Reveal } from "@/components/ui/reveal";
 import { fetchContributions, streaks } from "@/lib/github";
+import type { Metadata } from "next";
+import { profile } from "@/content/profile";
+import { SITE_URL } from "@/lib/site";
 
 /** Blog posts on the home page: the first is highlighted with its cover. */
 const HOME_POSTS = ["wrong-strand-right-direction", "i-started-with-a-chat-window", "my-first-hackathon-solo"];
 const homePosts = HOME_POSTS.map((slug) => posts.find((p) => p.slug === slug)).filter((p) => p !== undefined);
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+/** Tells search engines who this site is about, so a name search can match it. */
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  alternateName: "Bryan Jhade Ebuan",
+  url: SITE_URL,
+  jobTitle: profile.roleLine,
+  email: `mailto:${profile.email}`,
+  sameAs: profile.socials.map((s) => s.href),
+  affiliation: profile.education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.school })),
+  address: { "@type": "PostalAddress", addressCountry: "PH" },
+};
 
 export default async function Home() {
   // Same cached request as the GitHub section below, so this adds no extra fetch.
@@ -28,6 +45,7 @@ export default async function Home() {
   const activity = contributions ? { total: contributions.total, ...streaks(contributions.days) } : null;
   return (
     <div className={`${PAGE_FRAME} space-y-20`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
       <div className="space-y-14">
         <Hero activity={activity} />
         <NowStrip />

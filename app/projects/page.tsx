@@ -13,6 +13,7 @@ import { Morph } from "@/components/ui/morph";
 export const metadata: Metadata = {
   title: "Projects",
   description: "Selected projects by Bryan Jhade: web apps, team builds and experiments, with honest notes on what is shipped.",
+  alternates: { canonical: "/projects" },
 };
 
 const count = (n: number) => String(n).padStart(2, "0");
