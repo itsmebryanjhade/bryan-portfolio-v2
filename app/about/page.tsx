@@ -10,7 +10,7 @@ import { BackButton } from "@/components/ui/back-button";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "About Bryan Jhade: bio, journey, education and contact.",
+  description: "About Bryan Jhade B. Ebuan, a BS IT student at Mapúa Malayan Digital College and front-end developer at SanX: journey, education and contact.",
   alternates: { canonical: "/about" },
 };
 

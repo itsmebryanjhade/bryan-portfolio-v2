@@ -9,7 +9,7 @@ import { CertGrid } from "@/components/certs/cert-grid";
 
 export const metadata: Metadata = {
   title: "Certifications",
-  description: "Certificates and badges earned by Bryan Jhade.",
+  description: "Certificates earned by Bryan Jhade B. Ebuan, including the Google AI Professional Certificate and Cisco Networking Academy courses.",
   alternates: { canonical: "/certifications" },
 };
 

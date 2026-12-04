@@ -29,6 +29,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
   name: profile.name,
   alternateName: "Bryan Jhade Ebuan",
   url: SITE_URL,
@@ -39,13 +40,23 @@ const personJsonLd = {
   address: { "@type": "PostalAddress", addressCountry: "PH" },
 };
 
+/** The site name Google can show above results instead of the domain. */
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Bryan Jhade",
+  alternateName: profile.name,
+  url: `${SITE_URL}/`,
+  author: { "@id": `${SITE_URL}/#person` },
+};
+
 export default async function Home() {
   // Same cached request as the GitHub section below, so this adds no extra fetch.
   const contributions = await fetchContributions();
   const activity = contributions ? { total: contributions.total, ...streaks(contributions.days) } : null;
   return (
     <div className={`${PAGE_FRAME} space-y-20`}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([websiteJsonLd, personJsonLd]).replace(/</g, "\\u003c") }} />
       <div className="space-y-14">
         <Hero activity={activity} />
         <NowStrip />

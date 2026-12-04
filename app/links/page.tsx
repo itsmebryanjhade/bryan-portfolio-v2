@@ -11,7 +11,7 @@ import { BackButton } from "@/components/ui/back-button";
 
 export const metadata: Metadata = {
   title: "Links",
-  description: "Where to find Bryan Jhade online.",
+  description: "Where to find Bryan Jhade B. Ebuan online: GitHub, LinkedIn, email and projects.",
   alternates: { canonical: "/links" },
 };
 
