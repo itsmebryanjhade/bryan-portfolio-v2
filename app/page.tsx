@@ -31,7 +31,7 @@ const personJsonLd = {
   "@type": "Person",
   "@id": `${SITE_URL}/#person`,
   name: profile.name,
-  alternateName: "Bryan Jhade Ebuan",
+  alternateName: ["Bryan Jhade Ebuan", "Bryan Jhade Bugauisan-Ebuan"],
   url: SITE_URL,
   jobTitle: profile.roleLine,
   email: `mailto:${profile.email}`,
