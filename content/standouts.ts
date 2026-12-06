@@ -5,7 +5,7 @@ import { getProject } from "@/lib/content";
 export const standouts: ShelfItem[] = [
   {
     project: getProject("omnave")!,
-    meta: "Live beta · AI study app",
+    meta: "Live · AI study app",
     blurb: "Turns your notes and PDFs into flashcards and quizzes, then keeps you reviewing until it sticks.",
     gradient: "linear-gradient(140deg, #3b2775 0%, #6a47a8 38%, #c4527a 72%, #f4a04a 100%)",
     logo: "/images/logos/omnave.png",

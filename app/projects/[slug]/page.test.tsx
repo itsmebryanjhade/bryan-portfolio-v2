@@ -28,10 +28,10 @@ describe("project detail page", () => {
     );
   });
 
-  it("metadata uses the tagline as description and sets openGraph title", async () => {
+  it("metadata uses the description and sets openGraph title", async () => {
     const md = await generateMetadata(params("omnave"));
     expect(md.title).toBe("Omnave");
-    expect(md.description).toBe(getProject("omnave")!.tagline);
+    expect(md.description).toBe(getProject("omnave")!.description);
     expect(md.openGraph?.title).toBe("Omnave");
   });
 

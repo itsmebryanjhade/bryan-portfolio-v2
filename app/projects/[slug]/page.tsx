@@ -16,6 +16,8 @@ import { PAGE_FRAME } from "@/components/ui/page-frame";
 import { BackButton } from "@/components/ui/back-button";
 import { Morph } from "@/components/ui/morph";
 import { Part } from "@/components/projects/part";
+import { SITE_URL } from "@/lib/site";
+import { profile } from "@/content/profile";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -189,9 +191,26 @@ export default async function ProjectPage({ params }: Props) {
   const cert = certifications.find((c) => c.slug === project.certification);
   const all = getProjects().filter((p) => p.hasDetail);
   const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.length];
+  const page = `${SITE_URL}/projects/${project.slug}`;
+  // Ties the project, its live site and repo to the Person on the home page.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": project.href ? "WebApplication" : "CreativeWork",
+    name: project.title,
+    description: project.description,
+    url: project.href ?? page,
+    mainEntityOfPage: page,
+    image: `${SITE_URL}${project.image}`,
+    dateCreated: project.year,
+    ...(project.href && { operatingSystem: "Web" }),
+    ...(project.repo && { sameAs: [project.repo] }),
+    ...(project.stack.length > 0 && { keywords: project.stack.join(", ") }),
+    author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: profile.name, url: SITE_URL },
+  };
 
   return (
     <article className={PAGE_FRAME} style={fonts}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <BackButton href="/projects" label="Projects" />
       <header>
         <h1 className="font-serif text-[44px] leading-[1.02] tracking-tight text-fg sm:text-[52px]">{project.title}</h1>

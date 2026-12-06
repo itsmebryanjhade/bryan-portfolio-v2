@@ -8,13 +8,13 @@ afterEach(cleanup);
 const get = (s: string) => getProject(s) as Project;
 
 describe("ProjectCard", () => {
-  it("PondoPath: links to its own page, solo project, no stack chips", () => {
+  it("PondoPath: links to its own page, solo project, with stack chips", () => {
     render(<ProjectCard project={get("pondopath")} />);
     const link = screen.getByRole("link");
     expect(link).toHaveAttribute("href", "/projects/pondopath");
     expect(link).not.toHaveAttribute("target");
     expect(screen.queryByText("Team project")).toBeNull();
-    expect(screen.queryByTestId("stack-chips")).toBeNull();
+    expect(screen.getByText("Supabase")).toBeInTheDocument();
   });
 
   it("shows the year and lifts with a reduced-motion-safe transform", () => {

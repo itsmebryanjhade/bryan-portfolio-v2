@@ -35,7 +35,7 @@ describe("projects", () => {
   it("only lists stacks that are known", () => {
     // Omnave's stack as listed in its README.
     expect(getProject("omnave")?.stack).toEqual(["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "IndexedDB", "Gemini", "Groq", "Inngest", "Resend", "Vercel"]);
-    expect(getProject("pondopath")?.stack).toEqual([]);
+    expect(getProject("pondopath")?.stack).toEqual(["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Gemini", "OpenRouter", "Vitest", "Vercel"]);
     expect(getProject("osc-halalan-2026")?.stack).toEqual([]);
   });
   it("has a detail page for every project", () => {
