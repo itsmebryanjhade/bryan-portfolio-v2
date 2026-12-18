@@ -67,7 +67,7 @@ function NavList({
 }) {
   return (
     <div>
-      <p className="mb-2.5 px-3 text-[12.5px] font-medium text-faint">{label}</p>
+      <p className="mb-3 px-3 font-mono text-[9px] uppercase tracking-[0.2em] text-faint">{label}</p>
       <ul aria-label={label} className="flex flex-col gap-0.5">
           {items.map((item) => {
             const current = isCurrent(pathname, item.href);
@@ -91,7 +91,7 @@ function NavList({
                     size={16}
                     strokeWidth={1.7}
                     aria-hidden="true"
-                    className={`transition-colors duration-200 ${current ? "text-fg" : "text-faint group-hover:text-fg"}`}
+                    className={`transition-[color,filter] duration-300 ${current ? "text-fg" : "text-faint group-hover:text-fg group-hover:[filter:drop-shadow(0_0_6px_rgb(255_255_255/0.35))]"}`}
                   />
                   <span className="flex-1">{item.label}</span>
                   {end === "soon" ? (
@@ -170,9 +170,9 @@ export function Sidebar({
           aria-label={`${profile.name}, home`}
           className="rounded-[10px] px-2.5 py-1"
         >
-          {/* First names only, to keep the top quiet; the full name lives in the hero. */}
-          <span className="font-serif text-[18px] leading-none text-fg">
-            {first} <i>{second}</i>
+          {/* First names only, to keep the top quiet; the full name lives in the hero, in the same lit type. */}
+          <span className="name-lit font-sans text-[17px] font-semibold leading-none tracking-[-0.03em]">
+            {first} {second}
           </span>
         </Link>
         <button
@@ -206,14 +206,15 @@ export function Sidebar({
       <div className="-mx-3 -mb-3">
         <div className="flex items-center justify-between gap-3 px-4 pb-4 pt-2">
           <div className="min-w-0">
-            <p className="text-[12px] leading-4 text-faint">Taking on</p>
-            <p className="mt-0.5 flex items-center gap-1.5 text-[14px] font-semibold leading-5 text-fg">
+            {/* The same bracketed tag as the hero's [Right now]. */}
+            <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase italic leading-4 tracking-[0.12em] text-muted">
               <span aria-hidden="true" className="relative flex h-1.5 w-1.5 flex-none">
                 <span className="absolute inset-0 animate-ping rounded-full bg-status opacity-60 motion-reduce:animate-none" />
                 <span className="relative h-1.5 w-1.5 rounded-full bg-status" />
               </span>
-              New projects
+              [Taking on]
             </p>
+            <p className="mt-1 text-[14px] font-semibold leading-5 text-fg">New projects</p>
           </div>
           <button
             type="button"

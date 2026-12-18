@@ -10,9 +10,9 @@ describe("Hero", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Bryan Jhade B. Ebuan" })).toBeInTheDocument();
   });
 
-  it("highlights the four intro phrases", () => {
+  it("lights the two key phrases of the short pitch", () => {
     render(<Hero />);
-    for (const t of ["AI software engineer", "full-stack", "BS IT", "AI tools"]) {
+    for (const t of ["end to end", "shipping real products"]) {
       expect(screen.getByText(t)).toBeInTheDocument();
     }
   });

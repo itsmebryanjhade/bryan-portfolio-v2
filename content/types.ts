@@ -72,7 +72,9 @@ export type Profile = {
   name: string;
   roleLine: string;
   intro: Array<string | { pill: string; icon: "code" | "monitor" | "sparkles" | "vote" }>;
-  /** Continues the intro; the home page fades out partway through it, the About page shows it whole. */
+  /** The hero's short pitch, its key phrases lit; the full story (intro + introMore) is on About. */
+  pitch: Array<string | { lit: string }>;
+  /** Continues the intro on the About page. */
   introMore: string;
   /** One short status line for the sidebar footer. */
   status: string;

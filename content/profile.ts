@@ -14,6 +14,13 @@ export const profile: Profile = {
     { pill: "AI tools", icon: "sparkles" },
     ", still learning something new every week.",
   ],
+  pitch: [
+    "I design and build web and mobile apps ",
+    { lit: "end to end" },
+    ", from the interface to the AI behind it. A first-year BS IT student already ",
+    { lit: "shipping real products" },
+    ".",
+  ],
   introMore:
     "Right now I'm building Omnave, a study app that turns your own notes into flashcards, practice quizzes and summaries, saved on your device and ready even when you're offline.",
   status: "Taking on new projects",

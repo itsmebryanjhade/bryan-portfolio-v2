@@ -12,14 +12,14 @@ afterEach(() => {
 });
 
 describe("Sidebar header", () => {
-  it("the serif first names are the Home link", () => {
+  it("the lit first names are the Home link", () => {
     render(<Sidebar onSearch={() => {}} />);
     const home = screen.getByRole("link", { name: /bryan jhade b\. ebuan, home/i });
     expect(home).toHaveAttribute("href", "/");
-    expect(within(home).getByText("Jhade").tagName).toBe("I");
+    expect(home).toHaveTextContent("Bryan Jhade");
     expect(within(home).queryByText(/ebuan/i)).toBeNull();
     expect(home.querySelector("img")).toBeNull();
-    expect(home.querySelector(".font-serif")).not.toBeNull();
+    expect(home.querySelector(".name-lit")).not.toBeNull();
   });
 
   it("marks the name as current on the home page only", () => {
@@ -108,7 +108,7 @@ describe("Sidebar footer", () => {
 
   it("shows what I'm taking on with a Say hi button, not the year", () => {
     render(<Sidebar onSearch={() => {}} />);
-    expect(screen.getByText("Taking on")).toBeInTheDocument();
+    expect(screen.getByText("[Taking on]")).toBeInTheDocument();
     expect(screen.getByText("New projects")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /email me/i })).toHaveTextContent("Say hi");
     expect(screen.queryByText(/^©/)).toBeNull();

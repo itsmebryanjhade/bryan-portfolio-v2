@@ -1,45 +1,64 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import {
+  siClaude,
+  siFastapi,
+  siGooglegemini,
+  siNextdotjs,
+  siOpenrouter,
+  siPostgresql,
+  siPwa,
+  siPython,
+  siReact,
+  siSupabase,
+  siTailwindcss,
+  siTypescript,
+  siV0,
+  siVercel,
+  siVitest,
+  type SimpleIcon,
+} from "simple-icons";
 import { ResumeButton } from "@/components/ui/resume-button";
 import { StreakStatus, type Activity } from "./streak-status";
-import { Tilt } from "./tilt";
 import { profile } from "@/content/profile";
+import { NowStrip } from "./now-strip";
+import { StackLogos, type StackGroup } from "./stack-logos";
 
-/** The bio fades out after a few lines; the full story lives on the About page. */
-const fade = {
-  maskImage: "linear-gradient(to bottom, #000 60%, transparent)",
-  WebkitMaskImage: "linear-gradient(to bottom, #000 60%, transparent)",
-};
+// Each tool as its logo, or a short wordmark when the icon set has none.
+const STACK: { label: string; tools: [SimpleIcon | string, string][] }[] = [
+  { label: "Interface", tools: [[siNextdotjs, "Next.js"], [siReact, "React"], [siTypescript, "TypeScript"], [siTailwindcss, "Tailwind CSS"]] },
+  { label: "AI models", tools: [[siGooglegemini, "Gemini"], [siClaude, "Claude"], [siOpenrouter, "OpenRouter"]] },
+  { label: "Backend", tools: [[siPython, "Python"], [siFastapi, "FastAPI"], [siSupabase, "Supabase"], [siPostgresql, "PostgreSQL"]] },
+  { label: "Shipping", tools: [[siVitest, "Vitest"], [siPwa, "PWA"], [siVercel, "Vercel"]] },
+  { label: "AI workflow", tools: [["T3", "T3 Code"], [siV0, "v0"]] },
+];
+
+const STACK_GROUPS: StackGroup[] = STACK.map((g) => ({
+  label: g.label,
+  items: g.tools.map(([icon, title]) =>
+    typeof icon === "string" ? { slug: title, title, mark: icon } : { slug: icon.slug, title, path: icon.path },
+  ),
+}));
 
 /**
- * Portrait "stage": a textured card with the cut-out figure standing in it.
- * The head breaks out over the top edge; the figure is monochrome until hovered, and the whole
- * stage tilts toward the pointer with the portrait in front of the dot grid.
+ * Portrait "stage": a card of grainy light with the black-and-white cut-out figure standing in it.
+ * The head breaks out over the top edge; hovering lifts the figure a hair, nothing more.
  */
 function Stage({ activity }: { activity: Activity | null }) {
   return (
-    <Tilt className="group relative mx-auto h-[300px] w-[250px] sm:mx-0">
+    <div className="group relative mx-auto h-[300px] w-[250px] sm:mx-0">
       <div className="absolute inset-x-0 bottom-0 top-14 overflow-hidden rounded-[22px] border border-border bg-card">
-        {/* dot-grid texture, fading toward the bottom */}
+        {/* The hero's grainy light behind the figure, so the portrait and the right-now waves read as one
+            lighting setup. */}
         <span
           aria-hidden="true"
-          className="absolute -inset-2 bg-[radial-gradient(color-mix(in_oklab,var(--color-fg)_22%,transparent)_1px,transparent_1.2px)] bg-[length:10px_10px] [mask-image:linear-gradient(to_bottom,#000,transparent_85%)] [transform:translate(calc(var(--tx,0)*-5px),calc(var(--ty,0)*-4px))] transition-transform duration-500 ease-out motion-reduce:transition-none"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_50%_38%,color-mix(in_oklab,var(--color-fg)_20%,transparent),transparent_72%)] opacity-80 [mask-image:var(--noise),linear-gradient(rgb(0_0_0/0.65),rgb(0_0_0/0.65))]"
         />
-        {/* soft spotlight behind the figure */}
-        <span
-          aria-hidden="true"
-          className="absolute left-1/2 top-6 h-48 w-48 -translate-x-1/2 rounded-full bg-fg/10 blur-3xl transition-opacity duration-1000 ease-in-out group-hover:opacity-70"
-        />
-        {/* EB monogram: a mirrored E backed onto a B, spines meeting in the middle */}
-        <span
-          aria-hidden="true"
-          className="absolute -left-2 top-1 flex select-none font-sans text-[120px] font-black leading-none tracking-[-0.02em] text-fg/[0.08] opacity-0 transition-colors duration-1000 ease-in-out [animation:page-fade_700ms_ease-out_900ms_forwards] group-hover:text-fg/[0.14] motion-reduce:opacity-100 motion-reduce:[animation:none]"
-        >
-          <span className="inline-block -scale-x-100">E</span>
-          <span className="-ml-[0.04em]">B</span>
-        </span>
-        <span className="absolute bottom-3 left-3 z-20 inline-flex items-center gap-1.5 rounded-pill border border-border bg-bg/70 px-2.5 py-1 text-faint backdrop-blur-sm">
+        {/* Light catching the card's top edge, like the lit name. */}
+        <span aria-hidden="true" className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-fg/40 to-transparent" />
+        {/* A bare tag like [Role] and [Right now], on a soft scrim so it reads over the sweater. */}
+        <span className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-bg/90 via-bg/50 to-transparent px-4 pb-3.5 pt-10">
           <StreakStatus activity={activity} />
         </span>
       </div>
@@ -53,10 +72,10 @@ function Stage({ activity }: { activity: Activity | null }) {
           priority
           // Served as-is: a recompressed, downsized copy looked blurry.
           unoptimized
-          className="absolute left-1/2 top-0 h-[400px] w-auto max-w-none -translate-x-1/2 grayscale brightness-110 contrast-[1.05] will-change-[filter,translate] [transform:translate(calc(var(--tx,0)*7px),calc(var(--ty,0)*4px))] [transition:filter_1100ms_cubic-bezier(.45,0,.25,1),translate_800ms_cubic-bezier(.22,1,.36,1),transform_500ms_ease-out] group-hover:-translate-y-1.5 group-hover:grayscale-0 motion-reduce:transition-none"
+          className="absolute left-1/2 -top-1 h-[436px] w-auto max-w-none -translate-x-1/2 grayscale brightness-110 contrast-[1.05] transition-transform duration-300 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none"
         />
       </div>
-    </Tilt>
+    </div>
   );
 }
 
@@ -65,42 +84,51 @@ export function Hero({ activity = null }: { activity?: Activity | null }) {
   const given = profile.name.split(" ");
   const surname = given.pop();
   return (
-    <section aria-label="Introduction" className="grid items-center gap-10 sm:grid-cols-[250px_1fr] sm:gap-11">
-      <Stage activity={activity} />
-      <div>
-        <h1 className="font-serif text-[36px] leading-[1.02] tracking-tight text-fg">
-          {given.join(" ")} <em>{surname}</em>
-        </h1>
-        <p className="mt-2 text-[16px] font-medium text-muted">{profile.roleLine}</p>
-        <div className="mt-7 max-h-[8rem] overflow-hidden" style={fade}>
-          <p className="text-[15px] leading-7 text-muted">
-            {profile.intro.map((part, i) =>
+    <section aria-label="Introduction">
+      <div className="grid items-center gap-10 sm:grid-cols-[1fr_250px] sm:gap-12">
+        <div className="order-2 sm:order-1">
+          <h1 className="rise [--d:0] font-sans text-[30px] font-semibold leading-[1.08] tracking-[-0.035em] sm:whitespace-nowrap sm:text-[40px]">
+            <span className="name-lit">{given.join(" ")} {surname}</span>
+          </h1>
+          <p className="rise [--d:1] mt-3 text-[16px] font-medium text-muted">{profile.roleLine}</p>
+          {/* A short pitch for first impressions; the full story lives on the About page. */}
+          <p className="rise [--d:2] mt-6 max-w-[34rem] text-[15px] leading-7 text-muted">
+            {profile.pitch.map((part, i) =>
               typeof part === "string" ? (
                 <span key={i}>{part}</span>
               ) : (
                 <span key={i} className="text-fg">
-                  {part.pill}
+                  {part.lit}
                 </span>
               ),
-            )}{" "}
-            {profile.introMore}
+            )}
           </p>
+          <div className="rise [--d:3] mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <ResumeButton />
+            <Link
+              href="/about"
+              className="group/more inline-flex items-center gap-1.5 text-sm text-muted transition-colors duration-150 hover:text-fg"
+            >
+              More about me
+              <ArrowRight
+                size={14}
+                strokeWidth={1.6}
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover/more:translate-x-0.5 motion-reduce:transition-none"
+              />
+            </Link>
+          </div>
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <ResumeButton />
-          <Link
-            href="/about"
-            className="group/more inline-flex items-center gap-1.5 text-sm text-muted transition-colors duration-150 hover:text-fg"
-          >
-            <ArrowDown
-              size={14}
-              strokeWidth={1.6}
-              aria-hidden="true"
-              className="transition-transform duration-200 group-hover/more:translate-y-0.5 motion-reduce:transition-none"
-            />
-            More about me
-          </Link>
+        <div className="rise [--d:1] order-1 sm:order-2">
+          <Stage activity={activity} />
         </div>
+      </div>
+      <div className="rise [--d:4]">
+        <StackLogos groups={STACK_GROUPS} />
+      </div>
+      {/* The line opens the right-now card, so the card and its light read as one piece. */}
+      <div className="rise [--d:5] mt-8 border-t border-border">
+        <NowStrip />
       </div>
     </section>
   );

@@ -1,6 +1,5 @@
 import { GithubActivity } from "@/components/home/github-activity";
 import { Hero } from "@/components/home/hero";
-import { NowStrip } from "@/components/home/now-strip";
 import Link from "next/link";
 import { AppShelf } from "@/components/home/app-shelf";
 import { homeCards as featured } from "@/content/standouts";
@@ -57,9 +56,9 @@ export default async function Home() {
   return (
     <div className={`${PAGE_FRAME} space-y-20`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([websiteJsonLd, personJsonLd]).replace(/</g, "\\u003c") }} />
-      <div className="space-y-14">
+      {/* no-enter: the hero builds up piece by piece itself (.rise), instead of arriving as one block. */}
+      <div className="no-enter space-y-6">
         <Hero activity={activity} />
-        <NowStrip />
       </div>
 
       <Reveal>

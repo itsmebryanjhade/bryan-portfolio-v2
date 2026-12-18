@@ -24,10 +24,10 @@ describe("StreakStatus", () => {
     const link = screen.getByRole("link", { name: /12-day streak, 406 contributions/i });
     expect(link).toHaveAttribute("href", "https://github.com/itsmebryanjhade");
   });
-  it("shows the best streak instead of a zero streak", () => {
-    render(<StreakStatus activity={{ current: 0, longest: 9, total: 406 }} />);
-    expect(screen.getByText("best streak 9 days")).toBeInTheDocument();
-    expect(screen.queryByText(/0-day/)).toBeNull();
+  it("hides a streak shorter than a week and shows only the yearly total", () => {
+    render(<StreakStatus activity={{ current: 3, longest: 9, total: 642 }} />);
+    expect(screen.getByRole("link", { name: /^GitHub: 642 contributions this year/ })).toBeInTheDocument();
+    expect(screen.queryByText(/streak/)).toBeNull();
   });
   it("falls back to the Manila clock without data", () => {
     render(<StreakStatus activity={null} />);
