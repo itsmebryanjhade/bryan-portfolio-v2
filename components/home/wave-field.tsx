@@ -114,7 +114,7 @@ export function WaveField({ className = "", quiet = "left" }: { className?: stri
     const draw = (t: number) => {
       // One slow breath: 0 at rest, 1 at full (held full for reduced motion). Applied after the gain, so the auto-level cannot flatten it.
       const breath = still ? 1 : 0.5 - 0.5 * Math.cos((2 * Math.PI * t) / BREATH);
-      const lift = 0.75 + 0.6 * breath; // never below 75%, so the ribbons keep flowing between breaths
+      const lift = 0.75 + 0.45 * breath; // never below 75%, so the ribbons keep flowing between breaths
       host.style.setProperty("--breath", breath.toFixed(3));
       if (!img) return;
       const d = img.data;
@@ -134,7 +134,8 @@ export function WaveField({ className = "", quiet = "left" }: { className?: stri
           const v = wave(x - flow.dx[k] * CELL, y - flow.dy[k] * CELL, t);
           // Light only near the midline of the pattern: thin separate ribbons instead of merged blobs.
           const ribbon = (1 - Math.abs(2 * v - 1)) ** 3;
-          const raw = ribbon * 1.1 * side * edge;
+          // A soft haze under the ribbons, so the middle never goes blank when they drift apart.
+          const raw = (0.3 + ribbon * 0.9) * side * edge;
           if (raw > peak) peak = raw;
           const a = Math.min(1, raw * gain * lift);
           d[k * 4] = rgb[0];
