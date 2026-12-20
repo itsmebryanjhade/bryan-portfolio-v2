@@ -25,17 +25,13 @@ it("standalone badge grid has 8 items", () => {
   expect(within(grid).getAllByRole("listitem")).toHaveLength(8);
 });
 
-it("groups certificates by topic with one h1", () => {
+it("shows all certificates in one grid, each with its topic, then the badges", () => {
   render(<CertificationsPage />);
   expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-  expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
-    "AI",
-    "Hackathon",
-    "Computer science",
-    "Game development",
-    "Google AI course badges",
-  ]);
-  const ai = screen.getByRole("region", { name: "AI" });
-  expect(within(ai).getByText("03")).toBeInTheDocument();
-  expect(within(ai).getAllByText(/Verified badge/)).toHaveLength(2);
+  expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["Certificates", "Google AI course badges"]);
+  const all = screen.getByRole("region", { name: "Certificates" });
+  expect(within(all).getByText("06")).toBeInTheDocument();
+  expect(within(all).getAllByText("AI")).toHaveLength(3);
+  expect(within(all).getByText("Game development")).toBeInTheDocument();
+  expect(within(all).getAllByText(/Verified badge/)).toHaveLength(3);
 });

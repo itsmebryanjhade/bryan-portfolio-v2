@@ -7,7 +7,7 @@ import { X } from "lucide-react";
 import type { Certification } from "@/content/types";
 
 /**
- * Certificates as cards: a full preview (black-and-white until hover), then the title and issuer.
+ * Certificates as cards: a full preview (dimmed black-and-white until hover), then the topic, title and issuer.
  * Clicking one opens it large in an in-page viewer; nothing downloads.
  */
 export function CertGrid({ certs, verified = [] }: { certs: Certification[]; verified?: string[] }) {
@@ -42,11 +42,12 @@ export function CertGrid({ certs, verified = [] }: { certs: Certification[]; ver
                     alt={c.imageAlt}
                     fill
                     sizes="(min-width: 640px) 220px, 100vw"
-                    className="object-contain grayscale transition-[filter] duration-700 group-hover:grayscale-0 group-focus-visible:grayscale-0 motion-reduce:transition-none"
+                    className="object-contain brightness-[.85] grayscale transition-[filter] duration-700 group-hover:brightness-100 group-hover:grayscale-0 group-focus-visible:brightness-100 group-focus-visible:grayscale-0 motion-reduce:transition-none"
                   />
                 </span>
               </span>
-              <span className="mt-2.5 block text-[13px] leading-snug text-fg sm:mt-3 sm:text-sm">{c.title}</span>
+              <span className="mono-label mt-3 block text-faint sm:mt-3.5">{c.topic}</span>
+              <span className="mt-1.5 block text-[13px] leading-snug text-fg sm:text-sm">{c.title}</span>
               <span className="mt-0.5 block text-[11px] text-faint sm:text-xs">
                 {c.issuer} · {c.year}
                 {verified.includes(c.slug) && <span> · Verified badge</span>}

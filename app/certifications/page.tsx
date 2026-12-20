@@ -14,16 +14,15 @@ export const metadata: Metadata = {
 };
 
 const topics: Certification["topic"][] = ["AI", "Hackathon", "Computer science", "Game development"];
-const slug = (s: string) => `certs-${s.replace(/\W+/g, "-").toLowerCase()}`;
 const count = (n: number) => String(n).padStart(2, "0");
 
 function GroupHeading({ id, label, n }: { id: string; label: string; n: number }) {
   return (
     <div className="mb-4 flex items-baseline justify-between border-b border-border pb-3">
-      <h2 id={id} className="text-xs text-faint">
+      <h2 id={id} className="mono-label text-faint">
         {label}
       </h2>
-      <span className="font-mono text-[11px] text-faint">{count(n)}</span>
+      <span className="mono-label text-faint">{count(n)}</span>
     </div>
   );
 }
@@ -31,6 +30,8 @@ function GroupHeading({ id, label, n }: { id: string; label: string; n: number }
 export default function CertificationsPage() {
   const standalone = badges.filter((b) => !b.certification);
   const verified = badges.flatMap((b) => (b.certification ? [b.certification] : []));
+  // one even grid, biggest topic first; the topic shows on each card instead of as its own section
+  const certs = topics.flatMap((t) => certifications.filter((c) => c.topic === t));
   return (
     <div className={PAGE_FRAME}>
       <BackButton />
@@ -38,30 +39,26 @@ export default function CertificationsPage() {
         Proof of practice
       </h1>
       <p className="mt-3 text-sm text-muted">
-        Courses and programs I finished, grouped by topic. Click a certificate to view it.
+        Courses and programs I finished. Click a certificate to view it.
       </p>
 
-      {topics.map((topic) => {
-        const items = certifications.filter((c) => c.topic === topic);
-        if (items.length === 0) return null;
-        return (
-          <section key={topic} aria-labelledby={slug(topic)} className="mt-12">
-            <GroupHeading id={slug(topic)} label={topic} n={items.length} />
-            <CertGrid certs={items} verified={verified} />
-          </section>
-        );
-      })}
+      <section aria-labelledby="certs-all" className="mt-12">
+        <GroupHeading id="certs-all" label="Certificates" n={certs.length} />
+        <CertGrid certs={certs} verified={verified} />
+      </section>
 
       <section aria-labelledby="certs-badges" className="mt-12">
         <GroupHeading id="certs-badges" label="Google AI course badges" n={standalone.length} />
-        <ul aria-label="Badges" className="grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-4">
+        {/* the same grainy tiles as the Stack page: badge grey until hover, then its own colours */}
+        <ul aria-label="Badges" className="m-0 grid list-none grid-cols-2 gap-2 p-0 sm:grid-cols-4">
           {standalone.map((b) => (
             <li
               key={b.name}
-              className="group flex flex-col items-center gap-2 rounded-card border border-border bg-card px-3 py-4 text-center transition-colors duration-150 hover:border-border-hover"
+              className="group relative isolate flex min-w-0 items-center gap-2.5 overflow-hidden rounded-card border border-border bg-card px-3 py-2.5 transition-colors duration-300 hover:border-border-hover hover:bg-hover"
             >
-              <Image src={b.image} alt="" width={44} height={44} unoptimized className="h-11 w-11 object-contain grayscale transition-[filter] duration-500 group-hover:grayscale-0" />
-              <span className="text-[12px] leading-snug text-muted">{b.name}</span>
+              <span aria-hidden="true" className="absolute inset-0 -z-10 opacity-(--grain-panel) [background-image:var(--noise)] [background-size:220px_220px]" />
+              <Image src={b.image} alt="" width={24} height={24} unoptimized className="h-6 w-6 flex-none object-contain opacity-70 grayscale transition-[filter,opacity] duration-500 group-hover:opacity-100 group-hover:grayscale-0" />
+              <span className="min-w-0 text-[13px] leading-snug text-muted transition-colors duration-300 group-hover:text-fg">{b.name}</span>
             </li>
           ))}
         </ul>
