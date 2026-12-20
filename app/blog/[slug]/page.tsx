@@ -36,10 +36,10 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <article className={PAGE_FRAME}>
       <BackButton href="/blog" label="Blog" />
-      <h1 className="text-3xl font-medium leading-tight tracking-tight text-fg">{post.title}</h1>
-      <p className="mt-2 text-sm text-faint">
+      <p className="mono-label text-faint">
         {post.date} · {readingTime(post.slug)}
       </p>
+      <h1 className="mt-3 text-[34px] font-semibold leading-[1.08] tracking-[-0.035em] text-fg sm:text-[40px]">{post.title}</h1>
       {/* Black and white like the blog grid; hover (or a tap, via TouchMotion) brings the colour back. */}
       <div className="group mt-8 overflow-hidden rounded-card border border-border">
         <Image
@@ -49,10 +49,10 @@ export default async function BlogPostPage({ params }: Props) {
           height={900}
           loading="eager"
           sizes="(min-width: 640px) 608px, calc(100vw - 40px)"
-          className="block aspect-video w-full object-cover object-center grayscale transition-[filter] duration-700 group-hover:grayscale-0 motion-reduce:transition-none"
+          className="block aspect-video w-full object-cover object-center brightness-[.85] grayscale transition-[filter] duration-700 group-hover:brightness-100 group-hover:grayscale-0 motion-reduce:transition-none"
         />
       </div>
-      <div className="mt-10 space-y-5 text-[15px] leading-8 text-muted [&_h2]:pt-6 [&_h2]:text-xl [&_h2]:font-medium [&_h2]:text-fg [&_strong]:text-fg">
+      <div className="mt-10 space-y-5 text-[15px] leading-8 text-muted [&_h2]:pt-6 [&_h2]:text-[22px] [&_h2]:font-semibold [&_h2]:tracking-[-0.025em] [&_h2]:text-fg [&_strong]:text-fg">
         <Post />
       </div>
     </article>

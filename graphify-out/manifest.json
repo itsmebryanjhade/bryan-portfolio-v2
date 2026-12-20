@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "content/profile.ts": {
-    "mtime": 1797745687.6033206,
-    "seen": 1797755319.7854679,
-    "ast_hash": "f9207dbbd8dca6dbc9cec9a5f7334d66",
+    "mtime": 1797784376.6840153,
+    "seen": 1797784533.051345,
+    "ast_hash": "ed6961e6133716762bf94fd20ba32fde",
     "semantic_hash": ""
   },
   "content/projects.ts": {
@@ -324,9 +324,9 @@
     "semantic_hash": ""
   },
   "app/about/page.tsx": {
-    "mtime": 1796393795.4126928,
-    "seen": 1796393856.9740255,
-    "ast_hash": "c2f37564968d6ddb65679ba1dd7d88fd",
+    "mtime": 1797784376.6850166,
+    "seen": 1797784533.0510283,
+    "ast_hash": "91896031c1756f12c2a468e4fd90197c",
     "semantic_hash": ""
   },
   "app/certifications/page.test.tsx": {
@@ -588,15 +588,15 @@
     "semantic_hash": ""
   },
   "app/about/page.test.tsx": {
-    "mtime": 1795102328.508038,
-    "seen": 1795155919.8181286,
-    "ast_hash": "8a5bfe69f313fa741af42e672313d813",
+    "mtime": 1797784423.8971248,
+    "seen": 1797784533.0510082,
+    "ast_hash": "2f496943984f81fc55dcbd53291d38ef",
     "semantic_hash": ""
   },
   "components/about/get-in-touch.tsx": {
-    "mtime": 1795102328.5736685,
-    "seen": 1795155919.8181877,
-    "ast_hash": "86aac2ceb8a47740ec406715d0e4a6d2",
+    "mtime": 1797784376.687933,
+    "seen": 1797784533.0511024,
+    "ast_hash": "6973b5837456d6873800333c249fe412",
     "semantic_hash": ""
   },
   "components/home/now-strip.test.tsx": {
@@ -690,9 +690,9 @@
     "semantic_hash": ""
   },
   "components/about/photo-slots.tsx": {
-    "mtime": 1795102328.5776894,
-    "seen": 1795155919.8181913,
-    "ast_hash": "833e731715d29199981e8284fcfb603e",
+    "mtime": 1797784376.6870084,
+    "seen": 1797784533.0511203,
+    "ast_hash": "119216f02422a2d0369f2032eaa3ec95",
     "semantic_hash": ""
   },
   "components/ui/tool-tile.tsx": {

@@ -1,7 +1,7 @@
 # Graph Report - bryan-portfolio  (2026-12-21)
 
 ## Corpus Check
-- 157 files · ~2,197,011 words
+- 157 files · ~2,197,016 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .ico 1, .css 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `443261ef`
+- Built from commit: `a33eae1c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -58,7 +58,7 @@
 7. `compilerOptions` - 16 edges
 8. `getProjects()` - 15 edges
 9. `MobileBar()` - 14 edges
-10. `ProjectPage()` - 14 edges
+10. `Home()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Approaches` --references--> `WaveField()`  [INFERRED]
