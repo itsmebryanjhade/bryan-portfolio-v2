@@ -1,5 +1,13 @@
 import type { ListItem } from "./types";
 
+/** The academy we are building at SanX: still being polished, so it shows as coming soon on a preview link. */
+export const academy = {
+  name: "SanX Academy",
+  line: "Learn to ship software with AI. Free video courses, from the first lesson to the certificate.",
+  facts: "10 courses · 3 tracks · Free",
+  href: "https://sanx-academy-web.vercel.app/",
+};
+
 /** Personal learning resources and recommendations; notes distinguish their role. */
 export const resources: ListItem[] = [
   // Courses

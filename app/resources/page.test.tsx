@@ -15,9 +15,17 @@ describe("resources page", () => {
     expect(google).toHaveAttribute("href", "https://www.coursera.org/professional-certificates/google-ai");
     expect(google).toHaveAttribute("target", "_blank");
     expect(screen.queryByText(/cs50/i)).toBeNull();
-    expect(within(google).getByText("coursera.org")).toBeInTheDocument();
+    expect(google).toHaveTextContent("Completed · coursera.org");
     expect(screen.getByRole("link", { name: /superpowers/i })).toHaveAttribute("href", "https://github.com/obra/superpowers");
-    expect(screen.getByText("Used here — agent skills for planning, implementation, debugging and review.")).toBeInTheDocument();
+    expect(screen.getByText("Agent skills for planning, implementation, debugging and review.")).toBeInTheDocument();
     expect(screen.queryByText("Resources coming soon")).toBeNull();
+  });
+
+  it("ends with SanX Academy as coming soon, linking to its preview", () => {
+    render(<ResourcesPage />);
+    const card = within(screen.getByRole("region", { name: "Coming soon" })).getByRole("link", { name: /sanx academy/i });
+    expect(card).toHaveAttribute("href", "https://sanx-academy-web.vercel.app/");
+    expect(card).toHaveAttribute("target", "_blank");
+    expect(screen.getAllByRole("heading", { level: 2 }).at(-1)).toHaveTextContent("Coming soon");
   });
 });
