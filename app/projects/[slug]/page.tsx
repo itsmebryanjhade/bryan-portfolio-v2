@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Instrument_Sans, Instrument_Serif } from "next/font/google";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { CertGrid } from "@/components/certs/cert-grid";
 import { HalalanCaseStudy } from "@/components/projects/halalan-case-study";
@@ -21,37 +20,13 @@ import { profile } from "@/content/profile";
 
 type Props = { params: Promise<{ slug: string }> };
 
-/**
- * Project pages only: Instrument Sans for text and Instrument Serif for titles. Overriding the site's
- * font variables on the article swaps both inside it, so the shell and other pages keep their fonts.
- */
-const sans = Instrument_Sans({ subsets: ["latin"] });
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
-const fonts = {
-  "--font-geist-sans": sans.style.fontFamily,
-  "--font-newsreader": serif.style.fontFamily,
-  fontFamily: sans.style.fontFamily,
-} as React.CSSProperties;
-
-const btn = "group inline-flex min-h-10 items-center gap-1.5 rounded-pill border px-4 text-sm transition-colors duration-150";
 const EASE = "ease-[cubic-bezier(.22,1,.36,1)]";
 
-function OutLink({ href, children, primary }: { href: string; children: React.ReactNode; primary?: boolean }) {
+/** The live site: Home's mono lettering in a quiet outlined pill, so it stands out as the page's one action. */
+function OutLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className={`${btn} ${primary ? "border-fg bg-fg text-bg hover:bg-fg/85" : "border-border text-muted hover:border-border-hover hover:text-fg"}`}
-    >
-      {children}
-      <ArrowUpRight
-        size={15}
-        strokeWidth={1.6}
-        aria-hidden="true"
-        className="transition-[translate] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
-      />
-      <span className="sr-only"> (opens in a new tab)</span>
+    <a href={href} target="_blank" rel="noreferrer" className="mono-label inline-flex items-center gap-2 rounded-pill border border-border-hover bg-fg/[0.04] px-4 py-2.5 text-fg transition-colors duration-200 hover:border-fg/40 hover:bg-fg/[0.08]">
+      {children} ↗<span className="sr-only"> (opens in a new tab)</span>
     </a>
   );
 }
@@ -95,7 +70,7 @@ function Stage({ project }: { project: Project }) {
               height={1000}
               priority
               sizes="(min-width: 768px) 640px, 100vw"
-              className="block h-auto w-full"
+              className={`block h-auto w-full brightness-[.9] grayscale transition-[filter] duration-700 ${EASE} group-hover:brightness-100 group-hover:grayscale-0 motion-reduce:transition-none`}
             />
           </div>
         </Morph>
@@ -128,8 +103,8 @@ function Facts({ project }: { project: Project }) {
           key={f.label}
           className={`px-4 py-3.5 ${i % 2 ? "border-l border-border" : ""} ${i > 1 ? "border-t border-border sm:border-t-0" : ""} ${i === 2 ? "sm:border-l" : ""}`}
         >
-          <dt className="text-xs text-faint">{f.label}</dt>
-          <dd className="mt-1 text-sm text-fg">{f.value}</dd>
+          <dt className="mono-label text-faint">{f.label}</dt>
+          <dd className="mt-1.5 text-sm text-fg">{f.value}</dd>
         </div>
       ))}
     </dl>
@@ -149,13 +124,13 @@ function NextProject({ project }: { project: Project }) {
             alt=""
             fill
             sizes="96px"
-            className="object-cover object-top"
+            className={`object-cover object-top brightness-[.85] grayscale transition-[filter] duration-700 ${EASE} group-hover:brightness-100 group-hover:grayscale-0 motion-reduce:transition-none`}
           />
         </span>
       </Morph>
       <span className="min-w-0 flex-1">
-        <span className="block text-xs text-faint">Next project</span>
-        <span className="mt-0.5 block font-serif text-xl leading-tight text-fg">{project.title}</span>
+        <span className="mono-label block text-faint">Next project</span>
+        <span className="mt-1.5 block text-xl font-semibold leading-tight tracking-[-0.02em] text-fg">{project.title}</span>
         <span className="block truncate text-xs text-muted">{project.tagline}</span>
       </span>
       <ArrowRight
@@ -209,19 +184,15 @@ export default async function ProjectPage({ params }: Props) {
   };
 
   return (
-    <article className={PAGE_FRAME} style={fonts}>
+    <article className={PAGE_FRAME}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <BackButton href="/projects" label="Projects" />
       <header>
-        <h1 className="font-serif text-[44px] leading-[1.02] tracking-tight text-fg sm:text-[52px]">{project.title}</h1>
+        <h1 className="text-[40px] font-semibold leading-[1.05] tracking-[-0.035em] text-fg sm:text-[46px]">{project.title}</h1>
         <p className="mt-3 max-w-xl text-[17px] leading-7 text-muted">{project.tagline}</p>
         {(project.href || project.note) && (
-          <div className="mt-6 flex flex-wrap items-center gap-2.5">
-            {project.href && (
-              <OutLink href={project.href} primary>
-                Open site
-              </OutLink>
-            )}
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            {project.href && <OutLink href={project.href}>Open site</OutLink>}
             {project.note && <span className="text-xs text-faint">{project.note}</span>}
           </div>
         )}
@@ -231,7 +202,7 @@ export default async function ProjectPage({ params }: Props) {
       <Stage project={project} />
 
       <Part id="overview-title" title="What it is">
-        <p className="font-serif text-[22px] leading-[1.45] text-fg/90">{project.description}</p>
+        <p className="text-[18px] leading-8 tracking-[-0.01em] text-fg/90">{project.description}</p>
       </Part>
 
       {cert && (
@@ -245,19 +216,14 @@ export default async function ProjectPage({ params }: Props) {
 
       {project.highlights && (
         <Part id="highlights-title" title="What it does">
-          <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
-            {/* An odd count lets the first card span the row, so the grid always closes evenly. */}
+          <ol className="m-0 list-none border-b border-border p-0">
             {project.highlights.map((h, i) => (
-              <li
-                key={h}
-                className={`rounded-card border border-border bg-card px-4 py-4 text-[14px] leading-6 text-muted transition-colors duration-200 hover:border-border-hover hover:text-fg ${
-                  i === 0 && project.highlights!.length % 2 ? "sm:col-span-2 sm:text-[15px] sm:text-fg" : ""
-                }`}
-              >
+              <li key={h} className="grid grid-cols-[32px_1fr] gap-3 border-t border-border py-4 text-[15px] leading-6 text-muted transition-colors duration-200 hover:text-fg">
+                <span className="mono-label pt-1 text-faint">{String(i + 1).padStart(2, "0")}</span>
                 {h}
               </li>
             ))}
-          </ul>
+          </ol>
         </Part>
       )}
 

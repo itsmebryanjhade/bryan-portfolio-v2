@@ -5,11 +5,6 @@ const notFound = vi.fn(() => {
   throw new Error("NEXT_NOT_FOUND");
 });
 vi.mock("next/navigation", () => ({ notFound: () => notFound() }));
-// next/font only runs in the Next compiler; in tests each font is just a family name.
-vi.mock("next/font/google", () => ({
-  Instrument_Sans: () => ({ style: { fontFamily: "Instrument Sans" } }),
-  Instrument_Serif: () => ({ style: { fontFamily: "Instrument Serif" } }),
-}));
 
 import { getProject } from "@/lib/content";
 import ProjectPage, { generateMetadata, generateStaticParams } from "./page";
@@ -52,8 +47,6 @@ describe("project detail page", () => {
     expect(screen.getByRole("region", { name: "How I built it" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /open site/i })).toHaveAttribute("href", "https://kisap.vercel.app/");
     expect(screen.queryByRole("link", { name: /view code/i })).toBeNull();
-    // The project fonts apply inside the page only.
-    expect(screen.getByRole("article").style.getPropertyValue("--font-newsreader")).toBe("Instrument Serif");
   });
 
   it("renders Omnave as the notes-to-flashcards web app, with its flow", async () => {
