@@ -37,8 +37,8 @@ export function CopyRow({ name, value, icon }: { name: string; value: string; ic
           {icon}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-sm text-fg">{name}</span>
-          <span className="block truncate text-xs text-faint">{copied ? "Copied" : value}</span>
+          <span className="block text-sm font-semibold tracking-[-0.01em] text-fg">{name}</span>
+          <span className="mt-0.5 block truncate font-mono text-[11px] tracking-[0.02em] text-faint">{copied ? "Copied" : value}</span>
         </span>
         {copied ? (
           <Check size={16} strokeWidth={1.6} aria-hidden="true" className="text-fg" />

@@ -16,6 +16,15 @@ describe("links page", () => {
     expect(within(profiles).getByRole("link", { name: /linkedin/i })).toBeInTheDocument();
   });
 
+  it("ends with the ./play community card linking to its Discord invite", () => {
+    render(<LinksPage />);
+    const card = within(screen.getByRole("region", { name: "Community" })).getByRole("link", { name: /\.\/play/i });
+    expect(card).toHaveAttribute("href", "https://discord.gg/CKjCkv25X");
+    expect(card).toHaveAttribute("target", "_blank");
+    expect(within(card).getByText(/join the server/i)).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 2 }).at(-1)).toHaveTextContent("Community");
+  });
+
   it("lists Instagram and Facebook under Elsewhere", () => {
     render(<LinksPage />);
     const elsewhere = screen.getByRole("region", { name: "Elsewhere" });
