@@ -38,8 +38,8 @@ export function GearGrid({ items }: { items: GearItem[] }) {
               </>
             )}
           </div>
-          <p className="mt-3 text-sm leading-snug text-fg">{g.name}</p>
-          <p className="mt-0.5 text-xs leading-5 text-faint">{g.spec}</p>
+          <p className="mt-3.5 text-sm font-semibold leading-snug tracking-[-0.01em] text-fg">{g.name}</p>
+          <p className="mono-label mt-1.5 text-faint">{g.spec}</p>
         </TapTileOrLi>
       ))}
     </ul>
