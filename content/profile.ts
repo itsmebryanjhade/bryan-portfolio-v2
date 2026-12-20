@@ -22,7 +22,7 @@ export const profile: Profile = {
     ".",
   ],
   introMore:
-    "Right now I'm building Omnave, a study app that turns your own notes into flashcards, practice quizzes and summaries, saved on your device and ready even when you're offline.",
+    "Right now I'm building SanX Academy and learning backend AI as an intern at FlyRank AI.",
   status: "Taking on new projects",
   email: "bryanjhade.e@gmail.com",
   socials: [
@@ -52,6 +52,11 @@ export const profile: Profile = {
       year: "Nov 2026",
       title: "First hackathon, solo",
       detail: "Built PondoPath on my own, a 30-day cash plan for small Philippine B2B teams, and demoed it in the final round to business owners.",
+    },
+    {
+      year: "Dec 2026",
+      title: "AI Engineering intern, FlyRank AI",
+      detail: "Joined the AI engineering team as an intern, learning to build backend AI systems.",
     },
   ],
   education: [

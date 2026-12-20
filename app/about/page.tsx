@@ -19,17 +19,15 @@ const count = (n: number) => String(n).padStart(2, "0");
 function GroupHeading({ id, label, n }: { id: string; label: string; n?: number }) {
   return (
     <div className="mb-5 flex items-baseline justify-between border-b border-border pb-3">
-      <h2 id={id} className="text-xs text-faint">
+      <h2 id={id} className="mono-label text-faint">
         {label}
       </h2>
-      {n !== undefined && <span className="font-mono text-[11px] text-faint">{count(n)}</span>}
+      {n !== undefined && <span className="mono-label text-faint">{count(n)}</span>}
     </div>
   );
 }
 
 export default function AboutPage() {
-  const given = profile.name.split(" ");
-  const surname = given.pop();
   return (
     <div className={PAGE_FRAME}>
       <BackButton />
@@ -42,8 +40,8 @@ export default function AboutPage() {
       </div>
 
       <section aria-labelledby="about-intro" className="mt-12">
-        <h2 id="about-intro" className="font-serif text-2xl leading-none text-fg">
-          {given.join(" ")} <i>{surname}</i>
+        <h2 id="about-intro" className="text-2xl font-semibold leading-tight tracking-[-0.03em] text-fg">
+          {profile.name}
         </h2>
         <p className="mt-2 text-sm font-medium text-muted">{profile.roleLine}</p>
         <div className="mt-5 space-y-3 text-[15px] leading-relaxed text-muted">

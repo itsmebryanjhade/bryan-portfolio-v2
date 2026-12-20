@@ -330,15 +330,15 @@
     "semantic_hash": ""
   },
   "app/certifications/page.test.tsx": {
-    "mtime": 1796224870.7932134,
-    "seen": 1796224960.291514,
-    "ast_hash": "6300dc7411df5ce5b4782d031db7dd8e",
+    "mtime": 1797782785.0283327,
+    "seen": 1797782901.1896193,
+    "ast_hash": "304ab337e8cbd24f2fc949a719df1458",
     "semantic_hash": ""
   },
   "app/certifications/page.tsx": {
-    "mtime": 1796393795.3404632,
-    "seen": 1796393856.9740362,
-    "ast_hash": "3505dcb053787fc5f5b790c0db45996e",
+    "mtime": 1797782752.3319695,
+    "seen": 1797782901.1896207,
+    "ast_hash": "5432ec2d9fa3716f8136e34e9c732ca6",
     "semantic_hash": ""
   },
   "app/stack/page.tsx": {
@@ -702,9 +702,9 @@
     "semantic_hash": ""
   },
   "components/certs/cert-grid.tsx": {
-    "mtime": 1795177534.9230452,
-    "seen": 1795177767.8912897,
-    "ast_hash": "a48694e7b085811c69bbeeba90b3a119",
+    "mtime": 1797782752.3319695,
+    "seen": 1797782901.189656,
+    "ast_hash": "91d30ab094b30033335afb4660b80d7f",
     "semantic_hash": ""
   },
   "components/blog/post-grid.tsx": {

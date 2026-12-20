@@ -14,7 +14,7 @@ it("has one h1, the intro, and a journey that includes school", () => {
   render(<AboutPage />);
   expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   expect(within(screen.getByRole("region", { name: /bryan jhade b\. ebuan/i })).getByRole("button", { name: /get in touch/i })).toBeInTheDocument();
-  expect(within(screen.getByRole("region", { name: "Journey" })).getAllByRole("listitem")).toHaveLength(5);
+  expect(within(screen.getByRole("region", { name: "Journey" })).getAllByRole("listitem")).toHaveLength(6);
   expect(within(screen.getByRole("region", { name: "Journey" })).getByText(/Mapúa Malayan Digital College/)).toBeInTheDocument();
   expect(screen.queryByRole("region", { name: "Education" })).toBeNull();
 });

@@ -29,7 +29,7 @@ export function PhotoSlots({ photos = PHOTOS }: { photos?: AboutPhoto[] }) {
               className="object-cover grayscale transition-[filter,transform,translate,scale,rotate] duration-700 group-hover:scale-[1.03] group-hover:grayscale-0 motion-reduce:transition-none"
             />
           </div>
-          <p className="mt-2 text-xs text-faint">{p.caption}</p>
+          <p className="mono-label mt-2.5 text-faint">{p.caption}</p>
         </li>
       ))}
     </ul>
