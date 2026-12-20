@@ -5,14 +5,14 @@ type Props = {
   count?: number;
 };
 
-/** Quiet section label: small grey text on the left, an optional count on the right. */
+/** Quiet section label in the site's small mono label style: title on the left, an optional count on the right. */
 export function SectionHeader({ id, title, count }: Props) {
   return (
     <div className="mb-3 flex items-baseline justify-between gap-4">
-      <h2 id={id} className="text-sm font-normal text-faint">
+      <h2 id={id} className="mono-label font-normal text-faint">
         {title}
       </h2>
-      {count !== undefined && <span className="font-mono text-xs text-faint">{String(count).padStart(2, "0")}</span>}
+      {count !== undefined && <span className="mono-label text-faint">{String(count).padStart(2, "0")}</span>}
     </div>
   );
 }

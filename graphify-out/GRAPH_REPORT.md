@@ -1,7 +1,7 @@
 # Graph Report - bryan-portfolio  (2026-12-18)
 
 ## Corpus Check
-- 154 files · ~2,192,299 words
+- 154 files · ~2,192,318 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .ico 1, .css 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a1c292fd`
+- Built from commit: `5db51af9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -53,21 +53,21 @@
 5. `BackButton()` - 21 edges
 6. `lucide-react` - 21 edges
 7. `compilerOptions` - 16 edges
-8. `Home()` - 14 edges
-9. `MobileBar()` - 14 edges
-10. `ProjectPage()` - 14 edges
+8. `MobileBar()` - 14 edges
+9. `ProjectPage()` - 14 edges
+10. `Home()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Task 3: Content data and derived stats` --references--> `getStats()`  [INFERRED]
   docs/superpowers/plans/2026-11-18-portfolio-redesign.md → lib/content.ts
 - `Task 9: Explore pages (Blog, Gear, Links, Resources)` --references--> `EmptyState()`  [INFERRED]
   docs/superpowers/plans/2026-11-18-portfolio-redesign.md → components/ui/empty-state.tsx
-- `Task 8: Stack, Certifications and About pages` --references--> `SectionHeader()`  [INFERRED]
-  docs/superpowers/plans/2026-11-18-portfolio-redesign.md → components/ui/section-header.tsx
 - `Task 10: Command palette and terminal integration` --references--> `Shell()`  [INFERRED]
   docs/superpowers/plans/2026-11-18-portfolio-redesign.md → components/shell/shell.tsx
 - `Task 4: App shell with sidebar and mobile drawer` --references--> `ThemeToggle()`  [INFERRED]
   docs/superpowers/plans/2026-11-18-portfolio-redesign.md → components/theme/theme-toggle.tsx
+- `Task 2: Quiet Panel sidebar + gliding highlight` --references--> `ThemeToggle()`  [INFERRED]
+  docs/superpowers/plans/2026-11-18-sidebar-quiet-panel.md → components/theme/theme-toggle.tsx
 
 ## Import Cycles
 - None detected.

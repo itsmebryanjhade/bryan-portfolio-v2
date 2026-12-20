@@ -1,16 +1,15 @@
 import { GithubActivity } from "@/components/home/github-activity";
 import { Hero } from "@/components/home/hero";
 import Link from "next/link";
-import { AppShelf } from "@/components/home/app-shelf";
+import { SelectedWork } from "@/components/home/selected-work";
 import { homeCards as featured } from "@/content/standouts";
 import { BlogList } from "@/components/home/blog-list";
 import { ExperienceList } from "@/components/home/experience-list";
-import { StackRows } from "@/components/home/stack-rows";
 import { posts } from "@/content/blog";
 import { experience } from "@/content/experience";
 import { CertShowcase } from "@/components/home/cert-showcase";
 import { SectionHeader } from "@/components/ui/section-header";
-import { getCredentialCount, getFeaturedCertifications } from "@/lib/content";
+import { getCredentialCount, getFeaturedCertifications, getProjects } from "@/lib/content";
 import { PAGE_FRAME } from "@/components/ui/page-frame";
 import { Reveal } from "@/components/ui/reveal";
 import { fetchContributions, streaks } from "@/lib/github";
@@ -64,14 +63,13 @@ export default async function Home() {
       <Reveal>
         <section aria-labelledby="home-projects">
           <SectionHeader id="home-projects" title="Selected work" count={featured.length} />
-          <AppShelf items={featured} />
+          <SelectedWork items={featured} total={getProjects().length} />
           <div className="mt-8 flex justify-center">
             <Link
               href="/projects"
-              className="group inline-flex items-center gap-1.5 rounded-pill border border-border px-4 py-2 text-sm text-muted transition-colors duration-150 hover:border-border-hover hover:text-fg"
+              className="mono-label text-muted transition-colors duration-150 hover:text-fg"
             >
-              Show more projects
-
+              See all projects →
             </Link>
           </div>
         </section>
@@ -84,12 +82,6 @@ export default async function Home() {
         </section>
       </Reveal>
 
-      <Reveal>
-        <section aria-labelledby="home-stack">
-          <SectionHeader id="home-stack" title="Stack" />
-          <StackRows />
-        </section>
-      </Reveal>
 
       <Reveal>
         <section aria-labelledby="home-certs">
@@ -101,7 +93,7 @@ export default async function Home() {
       <Reveal>
         <section aria-labelledby="home-blog">
           <SectionHeader id="home-blog" title="Blog" count={posts.length} />
-          <BlogList posts={homePosts} />
+          <BlogList posts={homePosts} total={posts.length} />
         </section>
       </Reveal>
 

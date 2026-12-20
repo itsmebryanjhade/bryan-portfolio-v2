@@ -21,7 +21,7 @@ export function StreakStatus({ activity }: { activity: Activity | null }) {
       target="_blank"
       rel="noreferrer"
       aria-label={`GitHub: ${streak ? `${streak}, ` : ""}${total} (opens in a new tab)`}
-      className="inline-flex min-h-4 items-center gap-1.5 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.12em] text-fg/80 transition-colors duration-150 hover:text-fg"
+      className="inline-flex min-h-4 items-center gap-1.5 whitespace-nowrap mono-label text-fg/80 transition-colors duration-150 hover:text-fg"
     >
       <span className="italic text-muted">[GitHub]</span>
       <span className="tabular-nums">{shown}</span>

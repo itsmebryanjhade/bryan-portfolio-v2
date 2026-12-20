@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 
 vi.mock("next/image", () => ({
@@ -10,34 +10,40 @@ import { posts } from "@/content/blog";
 import { experience } from "@/content/experience";
 import { BlogList } from "./blog-list";
 import { ExperienceList } from "./experience-list";
-import { StackRows } from "./stack-rows";
 
 afterEach(cleanup);
 
 it("shows each role's first point and opens the rest with '+ N more'", () => {
   render(<ExperienceList items={experience} />);
-  expect(screen.queryAllByRole("link")).toHaveLength(0);
-  expect(screen.getByRole("heading", { name: /^Frontend Developer.*SanX$/ })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /^SanX/ })).toHaveAttribute("href", "https://www.sanx.dev");
+  expect(screen.getByRole("link", { name: /^FlyRank AI/ })).toHaveAttribute("target", "_blank");
+  expect(screen.getByRole("heading", { name: /^Frontend Engineer \/ UI\/UX Designer.*SanX.*current/ })).toBeInTheDocument();
   expect(screen.getByText(/design user interfaces and build responsive front ends/i)).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: /^AI Engineering Intern.*FlyRank AI.*Remote.*current/ })).toBeInTheDocument();
+  expect(screen.getAllByText("(current)")).toHaveLength(2);
   const more = screen.getAllByRole("button", { name: "+ 3 more" })[0];
   expect(more).toHaveAttribute("aria-expanded", "false");
   fireEvent.click(more);
   expect(more).toHaveAttribute("aria-expanded", "true");
   expect(more).toHaveTextContent("Show less");
+  expect(screen.getAllByRole("link", { name: "Case study →" }).map((a) => a.getAttribute("href"))).toEqual(["/projects/pondopath", "/projects/osc-halalan-2026"]);
   expect(screen.queryByText(/froze/i)).toBeNull();
   expect(screen.queryByText(/odizee/i)).toBeNull();
 });
 
-it("blog: the newest post as a cover card, the next as rows with reading time", () => {
-  render(<BlogList posts={posts.slice(0, 3)} />);
+it("blog: the newest post as a cover card, the next as rows with date and reading time", () => {
+  render(<BlogList posts={posts.slice(0, 3)} total={posts.length} />);
   const links = screen.getAllByRole("link");
   expect(links).toHaveLength(4);
   expect(links[0]).toHaveAttribute("href", `/blog/${posts[0].slug}`);
-  expect(screen.getByRole("link", { name: "View all blogs" })).toHaveAttribute("href", "/blog");
+  expect(screen.getByRole("link", { name: `Read all ${posts.length} posts →` })).toHaveAttribute("href", "/blog");
   expect(links[0]).toHaveTextContent(posts[0].title);
   expect(links[0]).toHaveTextContent(/min read/);
   expect(screen.getByRole("img", { name: posts[0].imageAlt })).toBeInTheDocument();
+  expect(links[0]).toHaveTextContent(posts[0].date);
   expect(links[1]).toHaveTextContent(posts[1].title);
+  expect(links[1]).toHaveTextContent(`${posts[1].date} · `);
+  expect(links[1]).toHaveTextContent(/\d+ min$/);
 });
 
 it("reading time rounds to whole minutes, never below one", async () => {
@@ -46,24 +52,37 @@ it("reading time rounds to whole minutes, never below one", async () => {
   expect(minutesFor("short")).toBe(1);
 });
 
-it("shows only the core tools, with a link to the rest of the stack", () => {
-  render(<StackRows />);
-  expect(screen.getAllByRole("listitem")).toHaveLength(11);
-  expect(screen.getByText("Next.js")).toBeInTheDocument();
-  expect(screen.queryByText("Django")).toBeNull();
-  expect(screen.getByRole("link", { name: /more/i })).toHaveAttribute("href", "/stack");
-});
-
-it("certifications: hovering a row swaps the print; rows never link to PDFs", async () => {
+it("certifications: resting on a row swaps that certificate with the one in front; rows never link to PDFs", async () => {
+  vi.useFakeTimers();
   const { getFeaturedCertifications } = await import("@/lib/content");
   const { CertShowcase } = await import("./cert-showcase");
   const certs = getFeaturedCertifications();
   render(<CertShowcase certs={certs} more={10} />);
-  expect(screen.getByRole("img", { name: certs[0].imageAlt })).toBeInTheDocument();
+  const shows = (slot: number) => within(screen.getByTestId(`cert-slot-${slot}`)).getByRole("img").getAttribute("alt");
+  const front = certs.length - 1;
+  // the first certificate starts in front, the rest behind it
+  expect(shows(front)).toBe(certs[0].imageAlt);
+  expect(shows(front - 1)).toBe(certs[1].imageAlt);
   expect(screen.getAllByRole("link")).toHaveLength(1);
-  fireEvent.mouseEnter(screen.getAllByRole("listitem")[1]);
-  expect(screen.getByRole("img", { name: certs[1].imageAlt })).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: /\+ 10 more credentials/i })).toHaveAttribute("href", "/certifications");
+  const rows = screen.getAllByRole("listitem");
+  expect(rows[0]).toHaveAttribute("aria-current", "true");
+  // black-and-white until the list is touched; then the front certificate takes its color
+  const tone = (slot: number) => screen.getByTestId(`cert-slot-${slot}`).firstElementChild?.getAttribute("data-color");
+  expect(tone(front)).toBe("false");
+  fireEvent.mouseEnter(rows[0].parentElement!);
+  expect(tone(front)).toBe("true");
+  expect(tone(front - 1)).toBe("false");
+
+  fireEvent.mouseEnter(rows[1]);
+  expect(shows(front)).toBe(certs[0].imageAlt); // waits for the cursor to rest
+  act(() => vi.advanceTimersByTime(200));
+  expect(shows(front)).toBe(certs[1].imageAlt);
+  expect(shows(front - 1)).toBe(certs[0].imageAlt); // the old front took its place
+  expect(rows[1]).toHaveAttribute("aria-current", "true");
+  expect(screen.getByRole("link", { name: `See all ${certs.length + 10} credentials →` })).toHaveAttribute("href", "/certifications");
+  fireEvent.mouseLeave(rows[0].parentElement!);
+  expect(tone(front)).toBe("false");
+  vi.useRealTimers();
 });
 
 it("every stack tool gets an icon tile; learning tools are marked", async () => {

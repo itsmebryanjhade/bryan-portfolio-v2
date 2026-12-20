@@ -1,6 +1,8 @@
 import { fetchContributions } from "@/lib/github";
 
 const GITHUB = "https://github.com/itsmebryanjhade";
+/** Coding in earnest began with college; the odd days before it are left off the home page. */
+const SINCE = "2026-07-01";
 // Level 0 uses the visible `hover` token; levels 1-4 scale `fg` opacity.
 const LEVEL_FILL = ["fill-hover", "fill-fg/20", "fill-fg/40", "fill-fg/65", "fill-fg/95"];
 
@@ -26,16 +28,33 @@ export async function GithubActivity() {
   }
 
   // Rows are weekdays (Sunday first); pad so the first day lands on its weekday row.
-  const first = data.days[0] ? new Date(`${data.days[0].date}T00:00:00Z`).getUTCDay() : 0;
-  const weeks = Math.ceil((first + data.days.length) / 7);
+  const weekday = (date: string) => new Date(`${date}T00:00:00Z`).getUTCDay();
+  const all = data.days;
+  const lead = all[0] ? weekday(all[0].date) : 0;
+  const allWeeks = Math.ceil((lead + all.length) / 7);
+  // Start at the week of the first contribution since SINCE (or the first at all, if none since).
+  const sinceActive = all.findIndex((d) => d.level > 0 && d.date >= SINCE);
+  const firstActive = sinceActive >= 0 ? sinceActive : all.findIndex((d) => d.level > 0);
+  const days = firstActive > 0 ? all.slice(Math.max(0, Math.floor((lead + firstActive) / 7) * 7 - lead)) : all;
+  const first = days[0] ? weekday(days[0].date) : 0;
   // The year is drawn as one SVG with a single shape per level (each day a small rounded square in it),
   // not 365 boxes: far less for a phone to build and lay out when the home page opens.
   const shapes: string[] = ["", "", "", "", ""];
-  data.days.forEach((d, i) => {
+  days.forEach((d, i) => {
     const slot = first + i;
     shapes[d.level] += cell(Math.floor(slot / 7) * STEP, (slot % 7) * STEP);
   });
-  const width = weeks * STEP - GAP;
+  // The rest of the year stays on the grid as empty outlined slots: days still to come.
+  let future = "";
+  for (let slot = first + days.length; slot < allWeeks * 7; slot++) future += cell(Math.floor(slot / 7) * STEP, (slot % 7) * STEP);
+  // Since college: a humble caption. Otherwise, the month the grid starts.
+  const caption =
+    sinceActive >= 0
+      ? "Learning as I go"
+      : days[0]
+        ? `Since ${new Date(`${days[0].date}T00:00:00Z`).toLocaleString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}`
+        : "";
+  const width = allWeeks * STEP - GAP;
   const height = 7 * STEP - GAP;
 
   const total = `${data.total.toLocaleString("en-US")} ${data.total === 1 ? "contribution" : "contributions"} in the last year`;
@@ -49,8 +68,13 @@ export async function GithubActivity() {
             {shapes.map((d, level) =>
               d ? <path key={level} data-level={level} d={d} className={LEVEL_FILL[level]} /> : null,
             )}
+            {future && <path data-future="" d={future} className="fill-none stroke-fg/15" strokeWidth={0.6} />}
           </svg>
       </div>
+        <div className="mt-3 flex justify-between gap-4 mono-label text-faint">
+          <span>{caption}</span>
+          {future && <span>Still building →</span>}
+        </div>
     </div>
   );
 }

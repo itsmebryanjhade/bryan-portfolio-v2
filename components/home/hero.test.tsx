@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { Hero } from "./hero";
 
@@ -23,5 +23,12 @@ describe("Hero", () => {
     expect(screen.getByRole("link", { name: /download resume/i })).toHaveAttribute("download");
     expect(screen.getByRole("link", { name: /more about me/i })).toHaveAttribute("href", "/about");
     expect(screen.queryByText(/HUMSS/)).toBeNull();
+  });
+
+  it("links every stack group to the full stack page", () => {
+    render(<Hero />);
+    const groups = within(screen.getByRole("list", { name: "Stack" })).getAllByRole("link");
+    expect(groups).toHaveLength(5);
+    for (const a of groups) expect(a).toHaveAttribute("href", "/stack");
   });
 });

@@ -45,7 +45,7 @@ export const profile: Profile = {
     },
     {
       year: "Aug 2026",
-      title: "Frontend Developer / UI Designer, SanX",
+      title: "Frontend Engineer / UI/UX Designer, SanX",
       detail: "Building business websites, internal systems and AI-assisted tools with SanX, a family-led software team in Isabela.",
     },
     {

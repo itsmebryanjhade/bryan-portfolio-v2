@@ -31,7 +31,7 @@ export function NowStrip() {
 
       <div className="flex flex-col gap-5 px-5 py-7 sm:min-h-[150px] sm:flex-row sm:items-start sm:justify-between sm:gap-6">
         <p className="m-0 text-[20px] leading-[1.2] tracking-[-0.02em] text-fg sm:text-[24px]">
-          <span className="mb-2 flex items-center gap-1.5 font-mono text-[10px] italic uppercase tracking-[0.12em] text-muted">
+          <span className="mb-2 flex items-center gap-1.5 mono-label italic text-muted">
             {/* Breathes with the waves (the WaveField sets --breath), so the dot and the light share one heartbeat. */}
             <span
               className="inline-flex rounded-full"
@@ -59,7 +59,7 @@ export function NowStrip() {
           </span>
         </p>
         {/* Sits in the opposite corner, so the eye reads the sentence first and crosses the light to the roles. */}
-        <p className="m-0 shrink-0 self-start font-mono sm:self-end text-[10px] uppercase leading-relaxed tracking-[0.12em] text-fg/80 sm:text-right">
+        <p className="m-0 shrink-0 self-start mono-label sm:self-end leading-relaxed text-fg/80 sm:text-right">
           <span className="block italic text-muted">[Role]</span>
           <a href={`${SANX}/about`} target="_blank" rel="noreferrer" className="block transition-colors duration-150 hover:text-fg">
             UI/UX · SanX ↗<span className="sr-only"> (opens in a new tab)</span>

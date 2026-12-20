@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { Experience } from "@/content/experience";
 
@@ -8,7 +9,8 @@ const point =
 
 /**
  * Experience: "Role · Org" with the date on the right, the first point always visible,
- * and "+ N more" to open the rest in place.
+ * and "+ N more" to open the rest in place. Roles still going on get a small live dot by the date; the org
+ * name links to its page, and an opened role can end with a link to the case study behind it.
  */
 export function ExperienceList({ items }: { items: Experience[] }) {
   const [open, setOpen] = useState<Set<number>>(new Set());
@@ -29,13 +31,35 @@ export function ExperienceList({ items }: { items: Experience[] }) {
         const [first, ...rest] = x.points;
         const panelId = `experience-${i}`;
         return (
-          <li key={x.role} className="border-t border-border py-5">
+          <li key={x.role} className="group border-t border-border py-5">
             <div className="flex items-baseline gap-4">
               <h3 className="min-w-0 flex-1 text-base font-normal leading-snug">
-                <span className="text-fg">{x.role}</span>
-                <span className="text-faint"> · {x.org}</span>
+                {/* hover: the row brightens a step, like the sidebar links */}
+                <span className="text-fg/85 transition-colors duration-200 group-hover:text-fg">{x.role}</span>
+                <span className="text-faint">
+                  {" "}
+                  ·{" "}
+                  {x.orgHref ? (
+                    <a
+                      href={x.orgHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-fg hover:decoration-current"
+                    >
+                      {x.org}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    x.org
+                  )}
+                  {x.place && ` · ${x.place}`}
+                </span>
+                {x.now && <span className="sr-only"> (current)</span>}
               </h3>
-              <span className="flex-none font-mono text-xs text-faint">{x.period}</span>
+              <span className="flex flex-none items-center gap-1.5 mono-label text-faint transition-colors duration-200 group-hover:text-muted">
+                {x.now && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-status" />}
+                {x.period}
+              </span>
             </div>
 
             <ul className="m-0 mt-2.5 list-none space-y-2 p-0">
@@ -58,6 +82,13 @@ export function ExperienceList({ items }: { items: Experience[] }) {
                         {pt}
                       </li>
                     ))}
+                    {x.caseStudy && (
+                      <li>
+                        <Link href={x.caseStudy} className="mono-label text-muted transition-colors duration-150 hover:text-fg">
+                          Case study →
+                        </Link>
+                      </li>
+                    )}
                   </ul>
                 </div>
                 <button
@@ -65,7 +96,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
                   onClick={() => toggle(i)}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
-                  className="mt-2 text-xs text-faint transition-colors duration-150 hover:text-fg"
+                  className="mt-2 mono-label text-faint transition-colors duration-150 hover:text-fg"
                 >
                   {isOpen ? "Show less" : `+ ${rest.length} more`}
                 </button>

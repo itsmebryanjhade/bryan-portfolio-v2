@@ -23,6 +23,16 @@ export function wave(x: number, y: number, t: number): number {
   return Math.min(1, Math.max(0, v * CONTRAST * 0.5 + 0.5));
 }
 
+/** How strongly a focus at (fx, fy) lights the spot (nx, ny): 1 on it, fading out; reaches a bit further up and down. All 0..1 fractions. */
+export function glow(nx: number, ny: number, fx: number, fy: number): number {
+  const dx = nx - fx;
+  const dy = (ny - fy) * 0.7;
+  return Math.exp(-(dx * dx + dy * dy) / 0.035);
+}
+
+/** Where the light should gather (0..1 fractions of the canvas) and the colour it takes on there. */
+export type Focus = { x: number; y: number; rgb: [number, number, number] };
+
 export type Flow = { cols: number; rows: number; dx: Float32Array; dy: Float32Array; tmp: Float32Array };
 
 export function makeFlow(cols: number, rows: number): Flow {
@@ -76,10 +86,27 @@ export function relax(f: Flow, keep = 0.94) {
  * Soft light that flows in wavy ribbons. Moving the pointer over the host (the nearest
  * `[data-wave-host]`) drags the ribbons along its path like a finger through liquid, and they settle
  * back after. Rendered at low resolution and stretched, so it stays smooth and cheap. Dim on the side the
- * words sit (`quiet`); pauses off-screen; still for reduced motion.
+ * words sit (`quiet`, or "none" for an even field); pauses off-screen; still for reduced motion. A `focus`
+ * gathers the light at one spot in its colour, easing there and back.
  */
-export function WaveField({ className = "", quiet = "left" }: { className?: string; quiet?: "left" | "right" }) {
+export function WaveField({
+  className = "",
+  quiet = "left",
+  focus = null,
+}: {
+  className?: string;
+  quiet?: "left" | "right" | "none";
+  focus?: Focus | null;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const focusRef = useRef(focus);
+  // Set by the drawing effect; repaints once when the focus moves while the field is still (reduced motion).
+  const redrawRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    focusRef.current = focus;
+    redrawRef.current?.();
+  }, [focus]);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -98,6 +125,23 @@ export function WaveField({ className = "", quiet = "left" }: { className?: stri
     let visible = true;
     // Pointer position in cells, and the movement gathered since the last frame.
     const ptr = { x: 0, y: 0, vx: 0, vy: 0, inside: false };
+    // The focus as drawn: eases toward focusRef each frame. k is its strength (0 = no focus).
+    const cur = { x: 0.5, y: 0.5, k: 0, rgb: [0, 0, 0] };
+    const ease = (r: number) => {
+      const f = focusRef.current;
+      // From no focus, start right on the card instead of sliding in from the last spot.
+      if (f && cur.k < 0.02) {
+        cur.x = f.x;
+        cur.y = f.y;
+        cur.rgb = [...f.rgb];
+      }
+      if (f) {
+        cur.x += (f.x - cur.x) * r;
+        cur.y += (f.y - cur.y) * r;
+        cur.rgb = cur.rgb.map((v, i) => v + (f.rgb[i] - v) * r);
+      }
+      cur.k += ((f ? 1 : 0) - cur.k) * r;
+    };
 
     const resize = () => {
       w = canvas.clientWidth;
@@ -127,7 +171,7 @@ export function WaveField({ className = "", quiet = "left" }: { className?: stri
           const k = j * cw + i;
           // Dim on the side where the words sit.
           const fromQuiet = quiet === "left" ? x / w : 1 - x / w;
-          const side = Math.min(1, Math.max(quiet === "left" ? 0.5 : 0.08, quiet === "left" ? (fromQuiet - 0.28) / 0.4 : (fromQuiet - 0.4) / 0.35));
+          const side = quiet === "none" ? 1 : Math.min(1, Math.max(quiet === "left" ? 0.5 : 0.08, quiet === "left" ? (fromQuiet - 0.28) / 0.4 : (fromQuiet - 0.4) / 0.35));
           // Tapers to zero at all four edges, so the light floats with no cut line.
           const edge = Math.sin((Math.PI * x) / w) ** 1.4 * Math.sin((Math.PI * y) / h) ** 1.6;
           // Sample the waves from where the flow has carried this spot from.
@@ -137,10 +181,13 @@ export function WaveField({ className = "", quiet = "left" }: { className?: stri
           // A soft haze under the ribbons, so the middle never goes blank when they drift apart.
           const raw = (0.3 + ribbon * 0.9) * side * edge;
           if (raw > peak) peak = raw;
-          const a = Math.min(1, raw * gain * lift);
-          d[k * 4] = rgb[0];
-          d[k * 4 + 1] = rgb[1];
-          d[k * 4 + 2] = rgb[2];
+          // Near the focus the light gathers (brighter) and takes on its colour.
+          const near = cur.k > 0.001 ? glow(x / w, y / h, cur.x, cur.y) * cur.k : 0;
+          const a = Math.min(1, raw * gain * lift * (1 + near * 1.6));
+          const mix = Math.min(1, near * 1.2);
+          d[k * 4] = rgb[0] + (cur.rgb[0] - rgb[0]) * mix;
+          d[k * 4 + 1] = rgb[1] + (cur.rgb[1] - rgb[1]) * mix;
+          d[k * 4 + 2] = rgb[2] + (cur.rgb[2] - rgb[2]) * mix;
           d[k * 4 + 3] = a * 255;
         }
       }
@@ -155,6 +202,7 @@ export function WaveField({ className = "", quiet = "left" }: { className?: stri
       ptr.vx = 0;
       ptr.vy = 0;
       relax(flow);
+      ease(0.05);
       draw(now / 1000);
     };
 
@@ -175,22 +223,38 @@ export function WaveField({ className = "", quiet = "left" }: { className?: stri
 
     resize();
     draw(0);
+    // Still fields always paint at t = 0, so a repaint never swaps the pattern.
+    const repaint = () => draw(still ? 0 : performance.now() / 1000);
     const ro = new ResizeObserver(() => {
       resize();
-      draw(performance.now() / 1000);
+      repaint();
     });
     ro.observe(canvas);
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
     io.observe(canvas);
+    // A theme switch changes the page colour: pick it up (resize re-reads it), or the light stays the old colour.
+    const mo = new MutationObserver(() => {
+      resize();
+      repaint();
+    });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+    redrawRef.current = still
+      ? () => {
+          ease(1);
+          draw(0);
+        }
+      : null;
     if (!still) {
       host.addEventListener("pointermove", move);
       host.addEventListener("pointerleave", leave);
       raf = requestAnimationFrame(loop);
     }
     return () => {
+      redrawRef.current = null;
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      mo.disconnect();
       host.removeEventListener("pointermove", move);
       host.removeEventListener("pointerleave", leave);
     };

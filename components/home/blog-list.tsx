@@ -4,43 +4,46 @@ import type { Post } from "@/content/blog";
 import { readingTime } from "@/lib/reading-time";
 
 /**
- * Blog: the featured post as a cover card (black-and-white until hover, like the hero photo),
- * then the next posts as rows with their reading time, and a "View all blogs" button.
+ * Blog: the featured post as a big-type opener over its darkened black-and-white cover,
+ * then the next posts as rows with their date and reading time, and a link to all `total` posts.
+ * A small arrow slides in beside a title on hover.
  */
-export function BlogList({ posts }: { posts: Post[] }) {
+export function BlogList({ posts, total }: { posts: Post[]; total: number }) {
   const [lead, ...rest] = posts;
   if (!lead) return null;
   return (
     <div>
+      {/* the featured post as a magazine opener: a big headline over its darkened cover. White text on
+          purpose: it always sits on the dark photo, in either theme. */}
       <Link
         href={`/blog/${lead.slug}`}
-        className="group grid gap-5 rounded-card border border-border bg-card p-3 transition-colors duration-200 hover:border-border-hover sm:grid-cols-[220px_1fr] sm:items-center"
+        className="group relative block h-[280px] overflow-hidden rounded-card border border-border bg-panel transition-colors duration-200 hover:border-border-hover sm:h-[300px]"
       >
-        <span className="relative block aspect-[16/10] overflow-hidden rounded-[8px] bg-panel">
-          <Image
-            loading="eager"
-            src={lead.image}
-            alt={lead.imageAlt}
-            fill
-            sizes="(min-width: 640px) 220px, 100vw"
-            className="object-cover grayscale transition-[filter,transform,translate,scale,rotate] duration-700 group-hover:scale-[1.03] group-hover:grayscale-0 motion-reduce:transition-none"
-          />
-        </span>
-        <span className="block px-1 pb-1 sm:p-0 sm:pr-3">
-          <span className="block text-xs text-faint">
-            Featured · {readingTime(lead.slug)}
+        <Image
+          loading="eager"
+          src={lead.image}
+          alt={lead.imageAlt}
+          fill
+          sizes="(min-width: 768px) 704px, 100vw"
+          className="scale-[1.02] object-cover brightness-[.55] grayscale transition-[filter,scale] duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06] group-hover:brightness-[.6] group-hover:grayscale-[.6] motion-reduce:transition-none"
+        />
+        <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/0 from-20% to-black/95" />
+        <span className="absolute inset-x-5 bottom-5 block sm:inset-x-7 sm:bottom-6">
+          <span className="block mono-label text-white/60">
+            Featured · {lead.date} · {readingTime(lead.slug)}
           </span>
-          <span className="mt-2 block text-lg leading-snug text-fg">
+          <span className="mt-3 block max-w-[520px] text-[28px] font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-[40px] sm:leading-[1.02]">
             {lead.title}
+            <Arrow />
           </span>
-          <span className="mt-1.5 line-clamp-2 block text-sm leading-6 text-muted">
+          <span className="mt-2.5 line-clamp-2 block max-w-[500px] text-sm leading-6 text-white/70">
             {lead.summary}
           </span>
         </span>
       </Link>
 
       {rest.length > 0 && (
-        <ol className="m-0 mt-3 list-none border-b border-border p-0">
+        <ol className="m-0 mt-4 list-none border-b border-border p-0">
           {rest.map((p) => (
             <li key={p.slug} className="border-t border-border">
               <Link
@@ -49,23 +52,31 @@ export function BlogList({ posts }: { posts: Post[] }) {
               >
                 <span className="min-w-0 flex-1 truncate text-[15px] text-muted transition-colors duration-150 group-hover:text-fg">
                   {p.title}
+                  <Arrow />
                 </span>
-                <span className="flex-none font-mono text-xs text-faint">
-                  {readingTime(p.slug)}
+                <span className="flex-none mono-label text-faint">
+                  {p.date} · {readingTime(p.slug).replace(" read", "")}
                 </span>
               </Link>
             </li>
           ))}
         </ol>
       )}
-      <div className="mt-8 flex justify-center">
-        <Link
-          href="/blog"
-          className="inline-flex items-center rounded-pill border border-border px-4 py-2 text-sm text-muted transition-colors duration-150 hover:border-border-hover hover:text-fg"
-        >
-          View all blogs
-        </Link>
-      </div>
+      <Link href="/blog" className="mt-4 inline-block mono-label text-muted transition-colors duration-150 hover:text-fg">
+        Read all {total} posts →
+      </Link>
     </div>
+  );
+}
+
+/** Slides in beside a title while its link (a `group`) is hovered; decorative, so it takes no layout. */
+function Arrow() {
+  return (
+    <span
+      aria-hidden="true"
+      className="ml-2 inline-block -translate-x-1 text-faint opacity-0 transition-[opacity,translate] duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
+    >
+      →
+    </span>
   );
 }

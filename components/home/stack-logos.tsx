@@ -1,39 +1,43 @@
+import Link from "next/link";
+
 export type StackItem = { slug: string; title: string; path?: string; mark?: string };
 export type StackGroup = { label: string; items: StackItem[] };
 
 /**
  * The everyday stack as bare logos in labelled groups, resting a little dim. Hovering one brings it
  * to full white with a faint glow and wakes its group label, while the rest fade back. CSS only.
- * A tool with no logo in the icon set shows a short wordmark (`mark`) instead.
+ * A tool with no logo in the icon set shows a short wordmark (`mark`) instead. Each group links to the full stack page.
  */
 export function StackLogos({ groups }: { groups: StackGroup[] }) {
   return (
     <ul aria-label="Stack" className="group/stack m-0 mt-12 flex list-none flex-wrap gap-x-7 gap-y-5 p-0 sm:justify-between">
       {groups.map((g) => (
         <li key={g.label} className="group/g">
-          <span className="block font-mono text-[9px] uppercase tracking-[0.2em] text-faint transition-colors duration-300 group-hover/g:text-muted">
-            {g.label}
-          </span>
-          <span className="mt-3 flex items-center gap-3">
-            {g.items.map((it) => (
-              <svg
-                key={it.slug}
-                viewBox="0 0 24 24"
-                role="img"
-                aria-label={it.title}
-                className="h-5 w-5 fill-current text-fg opacity-55 transition-[opacity,transform,filter] duration-300 ease-out group-hover/stack:opacity-20 hover:opacity-100! hover:-translate-y-px hover:[filter:drop-shadow(0_0_6px_rgb(255_255_255/0.35))] motion-reduce:transition-none"
-              >
-                <title>{it.title}</title>
-                {it.path ? (
-                  <path d={it.path} />
-                ) : (
-                  <text x="12" y="17" textAnchor="middle" className="font-sans text-[13px] font-bold tracking-[-0.04em]">
-                    {it.mark}
-                  </text>
-                )}
-              </svg>
-            ))}
-          </span>
+          <Link href="/stack" className="block rounded-sm">
+            <span className="block mono-label text-faint transition-colors duration-300 group-hover/g:text-muted">
+              {g.label}
+            </span>
+            <span className="mt-3 flex items-center gap-3">
+              {g.items.map((it) => (
+                <svg
+                  key={it.slug}
+                  viewBox="0 0 24 24"
+                  role="img"
+                  aria-label={it.title}
+                  className="h-5 w-5 fill-current text-fg opacity-55 transition-[opacity,transform,filter] duration-300 ease-out group-hover/stack:opacity-30 hover:opacity-100! hover:-translate-y-px hover:[filter:drop-shadow(0_0_6px_rgb(255_255_255/0.35))] motion-reduce:transition-none"
+                >
+                  <title>{it.title}</title>
+                  {it.path ? (
+                    <path d={it.path} />
+                  ) : (
+                    <text x="12" y="17" textAnchor="middle" className="font-sans text-[13px] font-bold tracking-[-0.04em]">
+                      {it.mark}
+                    </text>
+                  )}
+                </svg>
+              ))}
+            </span>
+          </Link>
         </li>
       ))}
     </ul>
