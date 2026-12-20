@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { FOCUSABLE } from "@/lib/focus";
-import { Logo, type ShelfItem } from "./app-shelf";
+import { type ShelfItem } from "./app-shelf";
+import { Poster } from "./poster";
 import { WaveField, type Focus } from "./wave-field";
 
 /**
@@ -21,58 +22,6 @@ const SLOTS = [
 // Lettering printed on the posters and the folder: a size down from the page's mono-label, since it is part of the objects.
 const MONO = "font-mono text-[9px] uppercase tracking-[0.12em]";
 const LINK = "transition-colors duration-150 hover:text-fg";
-
-function Poster({ item, n }: { item: ShelfItem; n: number }) {
-  const { kind, text, note } = item.poster;
-  const num = <span className={`${MONO} absolute right-3.5 top-3.5`}>{String(n).padStart(2, "0")}</span>;
-  // Grey until the card is picked, then the app's own colours.
-  const logo = (where: string) => (
-    <span className={`absolute ${where} h-[26px] w-[26px] rounded-[7px] bg-white p-[3px] grayscale transition-[filter] duration-500 group-data-[on]:grayscale-0`}>
-      <Logo logo={item.logo} className="h-full w-full" />
-    </span>
-  );
-  if (kind === "serif") {
-    return (
-      <>
-        {logo("left-3.5 top-3.5")}
-        {num}
-        <span className="absolute -left-2.5 top-[70px] whitespace-nowrap font-serif text-[84px] italic leading-none tracking-[-0.05em]">{text}</span>
-        <span className={`${MONO} absolute left-4 top-40 opacity-80`}>{note}</span>
-      </>
-    );
-  }
-  if (kind === "side") {
-    return (
-      <>
-        {logo("right-3.5 top-3.5")}
-        <span className={`${MONO} absolute left-4 top-4 opacity-80`}>{note}</span>
-        <span className="absolute -left-1.5 top-[38px] whitespace-nowrap text-[92px] font-extrabold leading-[0.8] tracking-[-0.06em]">{text}</span>
-      </>
-    );
-  }
-  const short = text.length <= 2;
-  return (
-    <>
-      {num}
-      <span className={`absolute right-2.5 font-extrabold leading-[0.9] ${short ? "top-10 text-[118px] tracking-[-0.08em]" : "top-14 text-[56px] tracking-[-0.06em]"}`}>{text}</span>
-      <span className={`${MONO} absolute right-3.5 max-w-[120px] text-right leading-[1.5] opacity-80 ${short ? "top-[150px]" : "top-[122px]"}`}>{note}</span>
-      {logo("left-3.5 top-3.5")}
-    </>
-  );
-}
-
-/** A card's face: its poster plus paper grain. Shared by the pile and the open view. */
-function CardFace({ item, n }: { item: ShelfItem; n: number }) {
-  return (
-    <>
-      <Poster item={item} n={n} />
-      <span
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 ${item.poster.dark ? "opacity-[0.12] mix-blend-overlay [background-image:var(--noise)]" : "poster-ink opacity-[0.16] mix-blend-multiply"}`}
-      />
-    </>
-  );
-}
 
 type Opened = { i: number; el: HTMLElement; from: DOMRect; scale: number; leaving?: boolean };
 
@@ -153,7 +102,7 @@ function CardView({ item, n, slot, opened, onLeaving, onClosed }: { item: ShelfI
         style={{ left: cx - slot.w / 2, top: cy - slot.h / 2, width: slot.w, height: slot.h, background: item.poster.tone, transform: shown ? `scale(${big})` : back, opacity: phase === "out" ? 0 : 1, transition: phase === "out" ? "transform 560ms cubic-bezier(0.22,1,0.36,1), opacity 280ms ease 280ms" : undefined }}
         className={`group pointer-events-none fixed overflow-hidden rounded-2xl shadow-[0_40px_90px_-30px_rgba(0,0,0,0.95),inset_0_0_0_1px_rgba(255,255,255,0.08)] transition-transform duration-[560ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${item.poster.dark ? "text-[#f1f1f1]" : "text-[#151515]"}`}
       >
-        <CardFace item={item} n={n} />
+        <Poster poster={item.poster} logo={item.logo} n={n} />
       </div>
       <div
         style={{ top: cy + (slot.h * big) / 2 + 28 }}
@@ -314,7 +263,7 @@ export function SelectedWork({ items, total }: { items: ShelfItem[]; total: numb
                   style={{ "--x": `${slot.x}px`, "--y": `${slot.y}px`, "--r": `${slot.r}deg`, "--rx": `${slot.rx}deg`, "--ry": `${slot.ry}deg`, "--d": `${slot.d}s`, zIndex: slot.z, width: slot.w, height: slot.h, background: item.poster.tone, ...(opened?.i === i && (opened.leaving ? { transition: "transform 0.5s cubic-bezier(0.22,1,0.36,1), opacity 280ms ease 260ms" } : { opacity: 0, transition: "none" })) } as unknown as CSSProperties}
                   className={`spill-card group pointer-events-auto absolute bottom-[180px] left-1/2 overflow-hidden rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.45),0_0_26px_2px_rgba(0,0,0,0.5),0_30px_60px_-22px_rgba(0,0,0,0.95),inset_0_0_0_1px_rgba(255,255,255,0.08)] ${item.poster.dark ? "text-[#f1f1f1]" : "text-[#151515]"}`}
                 >
-                  <CardFace item={item} n={i + 1} />
+                  <Poster poster={item.poster} logo={item.logo} n={i + 1} />
                   <button
                     type="button"
                     aria-label={`${title}: open details`}

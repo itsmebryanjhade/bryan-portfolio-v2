@@ -1,6 +1,9 @@
 export type ProjectStatus = "Live" | "Live beta" | "Case study" | "Private";
 export type ProjectKind = "Personal" | "School project" | "Hackathon" | "School council";
 
+/** A printed poster card: one bold fact. "serif" a big italic name, "number" a big figure, "side" a card lying on its side with the name across it. */
+export type PosterData = { kind: "serif" | "number" | "side"; text: string; note: string; tone: string; dark?: boolean };
+
 export type Project = {
   slug: string;
   title: string;
