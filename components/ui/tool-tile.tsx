@@ -98,31 +98,40 @@ function brand(hex: string) {
   return lum < 40 ? "var(--color-fg)" : `#${hex}`;
 }
 
+/** A tool's logo (or a plain matching icon), grey at rest; inside a `group` it takes its brand colour on hover. */
+export function ToolIcon({ name, size = 16 }: { name: string; size?: number }) {
+  const icon = BRAND[name];
+  const Plain = PLAIN[name];
+  if (icon)
+    return (
+      <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" style={{ "--brand": brand(icon.hex) } as React.CSSProperties} className="flex-none fill-current text-faint transition-colors duration-200 group-hover:text-[var(--brand)]">
+        <path d={icon.path} />
+      </svg>
+    );
+  if (Plain) return <Plain size={size} strokeWidth={1.6} aria-hidden="true" className="flex-none text-faint transition-colors duration-200 group-hover:text-fg" />;
+  return null;
+}
+
 /**
- * One tool as a tile: logo + name. Monochrome at rest, its own brand colour on hover.
- * Tools still being learned get a dashed outline. Hovering shows where it was learned.
+ * One tool as a tile: logo + name on a grainy card, like the sidebar. Monochrome at rest, its own brand
+ * colour on hover. Tools still being learned end with a small hollow dot. Hovering shows where it was learned.
  */
 export function ToolTile({ item }: { item: StackItem }) {
-  const icon = BRAND[item.name];
-  const Plain = PLAIN[item.name];
   return (
     <li
       title={item.from}
       data-learning={item.learning ? "true" : undefined}
-      style={{ "--brand": icon ? brand(icon.hex) : "var(--color-fg)" } as React.CSSProperties}
-      className={`group flex min-w-0 items-center gap-2.5 rounded-card border px-3 py-2.5 transition-colors duration-200 hover:border-border-hover ${
-        item.learning ? "border-dashed border-border-hover" : "border-border bg-card"
-      }`}
+      className="group relative isolate flex min-w-0 items-center gap-2.5 overflow-hidden rounded-card border border-border bg-card px-3 py-2.5 transition-colors duration-300 hover:border-border-hover hover:bg-hover"
     >
-      {icon ? (
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" className="flex-none fill-current text-faint transition-colors duration-200 group-hover:text-[var(--brand)]">
-          <path d={icon.path} />
-        </svg>
-      ) : Plain ? (
-        <Plain size={16} strokeWidth={1.6} aria-hidden="true" className="flex-none text-faint transition-colors duration-200 group-hover:text-fg" />
-      ) : null}
-      <span className="min-w-0 text-[13px] leading-snug text-muted transition-colors duration-200 group-hover:text-fg">{item.name}</span>
-      {item.learning && <span className="sr-only"> (learning now)</span>}
+      <span aria-hidden="true" className="absolute inset-0 -z-10 opacity-(--grain-panel) [background-image:var(--noise)] [background-size:220px_220px]" />
+      <ToolIcon name={item.name} />
+      <span className="min-w-0 text-[13px] leading-snug text-muted transition-colors duration-300 group-hover:text-fg">{item.name}</span>
+      {item.learning && (
+        <span className="ml-auto flex-none">
+          <span aria-hidden="true" className="block h-1.5 w-1.5 rounded-full border border-faint" />
+          <span className="sr-only"> (learning now)</span>
+        </span>
+      )}
     </li>
   );
 }

@@ -1,7 +1,42 @@
 import Link from "next/link";
+import {
+  siClaude,
+  siFastapi,
+  siGooglegemini,
+  siNextdotjs,
+  siOpenrouter,
+  siPostgresql,
+  siPwa,
+  siPython,
+  siReact,
+  siSupabase,
+  siTailwindcss,
+  siTypescript,
+  siV0,
+  siVercel,
+  siVitest,
+  type SimpleIcon,
+} from "simple-icons";
 
 export type StackItem = { slug: string; title: string; path?: string; mark?: string };
 export type StackGroup = { label: string; items: StackItem[] };
+
+// Each tool as its logo, or a short wordmark when the icon set has none.
+const STACK: { label: string; tools: [SimpleIcon | string, string][] }[] = [
+  { label: "Interface", tools: [[siNextdotjs, "Next.js"], [siReact, "React"], [siTypescript, "TypeScript"], [siTailwindcss, "Tailwind CSS"]] },
+  { label: "AI models", tools: [[siGooglegemini, "Gemini"], [siClaude, "Claude"], [siOpenrouter, "OpenRouter"]] },
+  { label: "Backend", tools: [[siPython, "Python"], [siFastapi, "FastAPI"], [siSupabase, "Supabase"], [siPostgresql, "PostgreSQL"]] },
+  { label: "Shipping", tools: [[siVitest, "Vitest"], [siPwa, "PWA"], [siVercel, "Vercel"]] },
+  { label: "AI workflow", tools: [["T3", "T3 Code"], [siV0, "v0"]] },
+];
+
+/** The everyday stack: the hero's logo row and the top of the Stack page. */
+export const STACK_GROUPS: StackGroup[] = STACK.map((g) => ({
+  label: g.label,
+  items: g.tools.map(([icon, title]) =>
+    typeof icon === "string" ? { slug: title, title, mark: icon } : { slug: icon.slug, title, path: icon.path },
+  ),
+}));
 
 /**
  * The everyday stack as bare logos in labelled groups, resting a little dim. Hovering one brings it

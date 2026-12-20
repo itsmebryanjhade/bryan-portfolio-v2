@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "content/projects.ts": {
-    "mtime": 1796614385.0787838,
-    "seen": 1796614442.2309363,
-    "ast_hash": "ad1d10c22903953ea3a0274b8b36595a",
+    "mtime": 1797778538.3953526,
+    "seen": 1797778892.49838,
+    "ast_hash": "72192d4537a19bb18423849252cb6ee3",
     "semantic_hash": ""
   },
   "content/resources.ts": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "content/types.ts": {
-    "mtime": 1797576182.7017703,
-    "seen": 1797601089.2002223,
-    "ast_hash": "705094141a2929c1315c21afc85192ae",
+    "mtime": 1797778538.3968823,
+    "seen": 1797778892.498385,
+    "ast_hash": "ea698ff25fd28a00fcb8d3204d625264",
     "semantic_hash": ""
   },
   "lib/content.test.ts": {
@@ -282,9 +282,9 @@
     "semantic_hash": ""
   },
   "app/projects/page.tsx": {
-    "mtime": 1796391318.2362833,
-    "seen": 1796391376.9556313,
-    "ast_hash": "38c45344814ebcaa17e93c6ccea82600",
+    "mtime": 1797778809.9748049,
+    "seen": 1797778892.4982266,
+    "ast_hash": "01a58ea1dbf1c5b87dd9e3056bba258f",
     "semantic_hash": ""
   },
   "components/projects/halalan-case-study.tsx": {
@@ -582,9 +582,9 @@
     "semantic_hash": ""
   },
   "app/projects/page.test.tsx": {
-    "mtime": 1796229269.119092,
-    "seen": 1796229308.9586558,
-    "ast_hash": "7ccd7b2cc45deac5a781a3989c05b398",
+    "mtime": 1797778538.3968823,
+    "seen": 1797778892.4982245,
+    "ast_hash": "7f345d3b2ba5a1156aa580e9aa9861a5",
     "semantic_hash": ""
   },
   "app/about/page.test.tsx": {
@@ -629,16 +629,10 @@
     "ast_hash": "fe2c8e865ead7e3719848cc2325ecbe6",
     "semantic_hash": ""
   },
-  "components/home/app-shelf.test.tsx": {
-    "mtime": 1797665809.8217742,
-    "seen": 1797755319.7852857,
-    "ast_hash": "c5e6ea5c256c037bcc1b6de605fc04e3",
-    "semantic_hash": ""
-  },
   "components/home/app-shelf.tsx": {
-    "mtime": 1797668073.0965967,
-    "seen": 1797755319.7852888,
-    "ast_hash": "6671fbaeff8ce8d49a5bd1d25ea8e05f",
+    "mtime": 1797777579.9558055,
+    "seen": 1797778892.4982746,
+    "ast_hash": "c6989561d77bb12ea088bba9bdcea895",
     "semantic_hash": ""
   },
   "content/blog/i-started-with-a-chat-window.mdx": {
@@ -690,9 +684,9 @@
     "semantic_hash": ""
   },
   "content/standouts.ts": {
-    "mtime": 1797739551.8883867,
-    "seen": 1797755319.7854774,
-    "ast_hash": "b6a14e76bbb83e18f55278071f93aebb",
+    "mtime": 1797767406.0214736,
+    "seen": 1797778892.4983838,
+    "ast_hash": "f433cbc5c1c1a0fd8fd3a34bdebf03dc",
     "semantic_hash": ""
   },
   "components/about/photo-slots.tsx": {
@@ -1260,9 +1254,9 @@
     "semantic_hash": ""
   },
   "components/home/selected-work.tsx": {
-    "mtime": 1797744137.9002419,
-    "seen": 1797755319.7853193,
-    "ast_hash": "d658f7d39c2239fa95643deeacd2be21",
+    "mtime": 1797767387.2294712,
+    "seen": 1797778892.498297,
+    "ast_hash": "b3a1af069ca28e24d94bb642aae46e55",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-12-19-selected-work-one-light.md": {
@@ -1275,6 +1269,12 @@
     "mtime": 1797665764.127417,
     "seen": 1797755319.7855883,
     "ast_hash": "b33541e30a5d9b3b0fb4c3adf6fa57c3",
+    "semantic_hash": ""
+  },
+  "components/home/poster.tsx": {
+    "mtime": 1797767387.2294712,
+    "seen": 1797778892.4982934,
+    "ast_hash": "80b702df1fd50161b1c5014d410516fe",
     "semantic_hash": ""
   }
 }

@@ -1,45 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import {
-  siClaude,
-  siFastapi,
-  siGooglegemini,
-  siNextdotjs,
-  siOpenrouter,
-  siPostgresql,
-  siPwa,
-  siPython,
-  siReact,
-  siSupabase,
-  siTailwindcss,
-  siTypescript,
-  siV0,
-  siVercel,
-  siVitest,
-  type SimpleIcon,
-} from "simple-icons";
 import { ResumeButton } from "@/components/ui/resume-button";
 import { StreakStatus, type Activity } from "./streak-status";
 import { profile } from "@/content/profile";
 import { NowStrip } from "./now-strip";
-import { StackLogos, type StackGroup } from "./stack-logos";
-
-// Each tool as its logo, or a short wordmark when the icon set has none.
-const STACK: { label: string; tools: [SimpleIcon | string, string][] }[] = [
-  { label: "Interface", tools: [[siNextdotjs, "Next.js"], [siReact, "React"], [siTypescript, "TypeScript"], [siTailwindcss, "Tailwind CSS"]] },
-  { label: "AI models", tools: [[siGooglegemini, "Gemini"], [siClaude, "Claude"], [siOpenrouter, "OpenRouter"]] },
-  { label: "Backend", tools: [[siPython, "Python"], [siFastapi, "FastAPI"], [siSupabase, "Supabase"], [siPostgresql, "PostgreSQL"]] },
-  { label: "Shipping", tools: [[siVitest, "Vitest"], [siPwa, "PWA"], [siVercel, "Vercel"]] },
-  { label: "AI workflow", tools: [["T3", "T3 Code"], [siV0, "v0"]] },
-];
-
-const STACK_GROUPS: StackGroup[] = STACK.map((g) => ({
-  label: g.label,
-  items: g.tools.map(([icon, title]) =>
-    typeof icon === "string" ? { slug: title, title, mark: icon } : { slug: icon.slug, title, path: icon.path },
-  ),
-}));
+import { STACK_GROUPS, StackLogos } from "./stack-logos";
 
 /**
  * Portrait "stage": a card of grainy light with the black-and-white cut-out figure standing in it.
