@@ -45,3 +45,16 @@ next-env.d.ts
 
 # graphify's temporary lock while it rebuilds the graph
 graphify-out/.rebuild.lock
+
+# local AI tooling: kept on this machine, not in the repo
+/.claude/
+/graphify-out/
+/docs/superpowers/
+/.graphifyignore
+/CLAUDE.md
+/AGENTS.md
+
+# local working folders
+/discord-server/
+/resume/
+/thumbnails/
