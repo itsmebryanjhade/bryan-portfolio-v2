@@ -1,5 +1,6 @@
 import { GithubActivity } from "@/components/home/github-activity";
 import { Hero } from "@/components/home/hero";
+import { StreakStatus } from "@/components/home/streak-status";
 import Link from "next/link";
 import { SelectedWork } from "@/components/home/selected-work";
 import { homeCards as featured } from "@/content/standouts";
@@ -100,6 +101,10 @@ export default async function Home() {
       <Reveal>
         <section aria-labelledby="home-github">
           <SectionHeader id="home-github" title="GitHub" />
+          {/* the yearly count sits on the hero portrait on laptops; the phone portrait is too small for it */}
+          <div className="mb-3 sm:hidden">
+            <StreakStatus activity={activity} />
+          </div>
           <GithubActivity />
         </section>
       </Reveal>

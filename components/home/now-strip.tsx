@@ -26,7 +26,7 @@ export function NowStrip() {
         className="absolute -inset-4 -z-10 [mask-image:radial-gradient(ellipse_55%_58%_at_50%_50%,#000_45%,transparent_100%)]"
       >
         {/* The page grain, masked into the light only: specks knock out up to 35% of it, the dark stays clean. */}
-        <WaveField className="absolute inset-0 h-full w-full opacity-40 blur-[6px] [mask-image:var(--noise),linear-gradient(rgb(0_0_0/0.65),rgb(0_0_0/0.65))] sm:opacity-75" />
+        <WaveField className="absolute inset-0 h-full w-full opacity-30 blur-[6px] [mask-image:var(--noise),linear-gradient(rgb(0_0_0/0.65),rgb(0_0_0/0.65))] sm:opacity-75" />
       </div>
 
       <div className="flex flex-col gap-5 px-5 py-7 sm:min-h-[150px] sm:flex-row sm:items-start sm:justify-between sm:gap-6">
@@ -58,15 +58,21 @@ export function NowStrip() {
             .
           </span>
         </p>
-        {/* Sits in the opposite corner, so the eye reads the sentence first and crosses the light to the roles. */}
-        <p className="m-0 shrink-0 self-start mono-label sm:self-end leading-relaxed text-fg/80 sm:text-right">
-          <span className="block italic text-muted">[Role]</span>
-          <a href={`${SANX}/about`} target="_blank" rel="noreferrer" className="block transition-colors duration-150 hover:text-fg">
-            UI/UX · SanX ↗<span className="sr-only"> (opens in a new tab)</span>
-          </a>
-          <a href={FLYRANK} target="_blank" rel="noreferrer" className="block transition-colors duration-150 hover:text-fg">
-            AI Engineering Intern · FlyRank ↗<span className="sr-only"> (opens in a new tab)</span>
-          </a>
+        {/* Laptops: tucked into the opposite corner, so the eye reads the sentence first and crosses the light to
+            the roles. Phones: a tidy two-row list under a hairline, role on the left and company on the right. */}
+        <p className="m-0 grid shrink-0 gap-2.5 border-t border-border pt-4 mono-label leading-relaxed text-fg/80 sm:block sm:self-end sm:border-0 sm:pt-0 sm:text-right">
+          <span className="hidden italic text-muted sm:block">[Role]</span>
+          {[
+            { role: "UI/UX", org: "SanX", href: `${SANX}/about` },
+            { role: "AI Engineering Intern", org: "FlyRank", href: FLYRANK },
+          ].map((r) => (
+            <a key={r.org} href={r.href} target="_blank" rel="noreferrer" className="flex justify-between gap-4 transition-colors duration-150 hover:text-fg sm:block">
+              <span className="text-faint sm:text-inherit">{r.role}</span>
+              <span className="sr-only sm:not-sr-only"> · </span>
+              <span>{r.org} ↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ))}
         </p>
       </div>
     </nav>

@@ -641,6 +641,10 @@ html::before {
   opacity: 1;
   animation: edge-sweep 2s cubic-bezier(0.45, 0, 0.55, 1) forwards;
 }
+/* the phone stack row: two copies side by side, so sliding by half loops seamlessly */
+@keyframes stack-loop {
+  to { transform: translateX(-50%); }
+}
 @keyframes edge-sweep {
   0% { --sweep: 0deg; --head: 0; }
   10%, 80% { --head: 1; }

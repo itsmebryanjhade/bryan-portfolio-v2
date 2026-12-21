@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "content/resources.ts": {
-    "mtime": 1795102328.7328973,
-    "seen": 1795155919.8183348,
-    "ast_hash": "bfcbb9c6833bfec14b042656a4d308be",
+    "mtime": 1797787247.057027,
+    "seen": 1797787716.6364787,
+    "ast_hash": "1a8668870a88e13dae7337cb028b456a",
     "semantic_hash": ""
   },
   "content/stack.ts": {
@@ -384,9 +384,9 @@
     "semantic_hash": ""
   },
   "app/resources/page.tsx": {
-    "mtime": 1796391318.317218,
-    "seen": 1796391376.9556363,
-    "ast_hash": "603beb89cf83d73bae674f9e3390fcdc",
+    "mtime": 1797787377.9653454,
+    "seen": 1797787716.6362243,
+    "ast_hash": "2b3347af8d55a27fc361875b84861a37",
     "semantic_hash": ""
   },
   "components/ui/empty-state.test.tsx": {
@@ -534,9 +534,9 @@
     "semantic_hash": ""
   },
   "components/contact/contact-dialog.tsx": {
-    "mtime": 1795177534.925053,
-    "seen": 1795177767.8912995,
-    "ast_hash": "28c5ddbf39288e05e3215df6a292836a",
+    "mtime": 1797787608.4536912,
+    "seen": 1797787716.6362665,
+    "ast_hash": "cf11c3e5e2570d901fa6838754a79f9a",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-11-18-sidebar-quiet-panel.md": {
@@ -744,9 +744,9 @@
     "semantic_hash": ""
   },
   "app/resources/page.test.tsx": {
-    "mtime": 1795102328.557671,
-    "seen": 1795155919.8181732,
-    "ast_hash": "567c268e424256405afeb0fd21ef8127",
+    "mtime": 1797787281.9154916,
+    "seen": 1797787716.6362202,
+    "ast_hash": "dd0122477149d08921a0e67daf4e75d4",
     "semantic_hash": ""
   },
   "components/projects/part.tsx": {

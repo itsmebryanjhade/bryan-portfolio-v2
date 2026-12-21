@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/brand-icons";
 import { ResumeButton } from "@/components/ui/resume-button";
 import { StreakStatus, type Activity } from "./streak-status";
 import { profile } from "@/content/profile";
@@ -24,7 +25,7 @@ function Stage({ activity }: { activity: Activity | null }) {
         {/* Light catching the card's top edge, like the lit name. */}
         <span aria-hidden="true" className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-fg/40 to-transparent" />
         {/* A bare tag like [Role] and [Right now], on a soft scrim so it reads over the sweater. */}
-        <span className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-bg/90 via-bg/50 to-transparent px-4 pb-3.5 pt-10">
+        <span className="absolute inset-x-0 bottom-0 z-20 hidden bg-gradient-to-t from-bg/90 via-bg/50 to-transparent px-4 pb-3.5 pt-10 sm:block">
           <StreakStatus activity={activity} />
         </span>
       </div>
@@ -51,12 +52,48 @@ export function Hero({ activity = null }: { activity?: Activity | null }) {
   const surname = given.pop();
   return (
     <section aria-label="Introduction">
-      <div className="grid items-center gap-10 sm:grid-cols-[1fr_250px] sm:gap-12">
-        <div className="order-2 sm:order-1">
-          <h1 className="rise [--d:0] font-sans text-[30px] font-semibold leading-[1.08] tracking-[-0.035em] sm:whitespace-nowrap sm:text-[40px]">
+      {/* Same layout on every screen: name on the left, portrait on the right. On phones the portrait card
+          is the laptop one scaled down (so the head still breaks out), and the pitch runs full width below. */}
+      <div className="grid grid-cols-[1fr_96px] items-center gap-x-3 min-[360px]:grid-cols-[1fr_116px] min-[400px]:grid-cols-[1fr_132px] sm:grid-cols-[1fr_250px] sm:grid-rows-[auto_auto] sm:gap-x-12">
+        <div className="sm:self-end">
+          <h1 className="rise [--d:0] font-sans text-[clamp(17px,5.4vw,30px)] font-semibold leading-[1.08] tracking-[-0.035em] whitespace-nowrap sm:text-[40px]">
             <span className="name-lit">{given.join(" ")} {surname}</span>
           </h1>
-          <p className="rise [--d:1] mt-3 text-[16px] font-medium text-muted">{profile.roleLine}</p>
+          <p className="rise [--d:1] mt-2 text-[14px] font-medium text-muted sm:mt-3 sm:text-[16px]">{profile.roleLine}</p>
+          {/* phones only: the main ways to reach Bryan fill the space under the name, beside the portrait */}
+          <div className="rise [--d:2] mt-4 flex items-center gap-2 sm:hidden">
+            {[
+              { label: "GitHub", href: profile.socials.find((x) => x.label === "GitHub")?.href, icon: <GitHubIcon /> },
+              { label: "LinkedIn", href: profile.socials.find((x) => x.label === "LinkedIn")?.href, icon: <LinkedInIcon /> },
+              { label: "Email", href: `mailto:${profile.email}`, icon: <Mail size={15} strokeWidth={1.6} aria-hidden="true" /> },
+            ].map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                {...(s.label === "Email" ? {} : { target: "_blank", rel: "noreferrer" })}
+                // a soft top-lit glass button, like the light on the portrait card edge
+                className="relative isolate inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-border-hover bg-[linear-gradient(180deg,color-mix(in_oklab,var(--color-fg)_9%,transparent),color-mix(in_oklab,var(--color-fg)_2%,transparent))] text-fg/75 shadow-[inset_0_1px_0_color-mix(in_oklab,var(--color-fg)_14%,transparent),0_6px_16px_-8px_rgb(0_0_0/0.8)] transition-[color,border-color,translate] duration-200 hover:-translate-y-px hover:border-fg/30 hover:text-fg active:translate-y-0 motion-reduce:transition-none"
+              >
+                <span aria-hidden="true" className="absolute inset-0 -z-10 opacity-(--grain-panel) [background-image:var(--noise)] [background-size:220px_220px]" />
+                {s.icon}
+                <span className="sr-only">
+                  {s.label}
+                  {s.label !== "Email" && " (opens in a new tab)"}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="rise [--d:1] sm:row-span-2">
+          {/* the laptop card scaled down: 96px wide on the smallest phones, 116px from 360px, 132px from 400px (as big as the one-line name allows) */}
+          <div className="h-[115px] w-[96px] min-[360px]:h-[139px] min-[360px]:w-[116px] min-[400px]:h-[158px] min-[400px]:w-[132px] sm:h-[300px] sm:w-[250px]">
+            <div className="w-[250px] origin-top-left scale-[0.384] min-[360px]:scale-[0.464] min-[400px]:scale-[0.528] sm:scale-100">
+              <Stage activity={activity} />
+            </div>
+          </div>
+        </div>
+        {/* the pitch and buttons run full width under the name and portrait on phones, under the name on laptops */}
+        <div className="col-span-2 sm:col-span-1 sm:self-start">
           {/* A short pitch for first impressions; the full story lives on the About page. */}
           <p className="rise [--d:2] mt-6 max-w-[34rem] text-[15px] leading-7 text-muted">
             {profile.pitch.map((part, i) =>
@@ -69,7 +106,8 @@ export function Hero({ activity = null }: { activity?: Activity | null }) {
               ),
             )}
           </p>
-          <div className="rise [--d:3] mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+          {/* a size smaller on phones: shorter resume button and smaller text */}
+          <div className="rise [--d:3] mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 [&>a]:text-[13px] [&>a:first-child]:h-9 [&>a:first-child]:px-4 [&_svg]:size-3.5 sm:[&>a]:text-sm sm:[&>a:first-child]:h-10 sm:[&>a:first-child]:px-5 sm:[&_svg]:size-4">
             <ResumeButton />
             <Link
               href="/about"
@@ -84,9 +122,6 @@ export function Hero({ activity = null }: { activity?: Activity | null }) {
               />
             </Link>
           </div>
-        </div>
-        <div className="rise [--d:1] order-1 sm:order-2">
-          <Stage activity={activity} />
         </div>
       </div>
       <div className="rise [--d:4]">
