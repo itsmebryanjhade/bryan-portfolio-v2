@@ -87,10 +87,11 @@ function PosterBanner({ item, n }: { item: ShelfItem; n: number }) {
     >
       <span aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden rounded-card">
         {/* inset from the border, so the edge shine always runs over dark card, not a bright screenshot */}
-        <span className="absolute bottom-1.5 right-1.5 top-1.5 w-[58%] overflow-hidden rounded-[7px]">
-          <Image src={project.image} alt="" fill sizes="420px" className={`object-cover [mask-image:linear-gradient(90deg,transparent,#000_65%)] object-left-top opacity-90 brightness-[.42] grayscale transition-[opacity,filter,scale] duration-1000 ${ease} scale-[1.04] group-hover:scale-100 group-hover:opacity-100 group-hover:brightness-[.7] group-hover:grayscale-[.15] motion-reduce:transition-none`} />
+        <span className="absolute bottom-1.5 right-1.5 top-1.5 w-[58%] overflow-hidden in-data-[theme=light]:w-[40%] rounded-[7px]">
+          <Image src={project.image} alt="" fill sizes="420px" className={`object-cover [mask-image:linear-gradient(90deg,transparent,#000_65%)] object-left-top opacity-90 brightness-[.42] grayscale transition-[opacity,filter,scale] duration-1000 ${ease} scale-[1.04] group-hover:scale-100 group-hover:opacity-100 group-hover:brightness-[.7] group-hover:grayscale-[.15] motion-reduce:transition-none in-data-[theme=light]:opacity-20! sm:in-data-[theme=light]:opacity-85! in-data-[theme=light]:brightness-100!`} />
         </span>
-        <span className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-card)_30%,color-mix(in_oklab,var(--color-card)_75%,transparent)_60%,color-mix(in_oklab,var(--color-card)_35%,transparent))]" />
+        {/* light mode: a stronger wash, so the screenshot fades into the white card instead of showing through the words */}
+        <span className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-card)_30%,color-mix(in_oklab,var(--color-card)_75%,transparent)_60%,color-mix(in_oklab,var(--color-card)_35%,transparent))] in-data-[theme=light]:bg-[linear-gradient(90deg,var(--color-card)_56%,color-mix(in_oklab,var(--color-card)_30%,transparent)_76%,transparent)]" />
         {/* the app's own colour, muted toward dark grey, pooling softly up from under the card on hover (as on Home's folder) */}
         <span className="absolute -bottom-16 -left-10 h-[300px] w-[85%] bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,color-mix(in_oklab,var(--glow)_45%,#161616)_35%,transparent),transparent_70%)] opacity-0 blur-2xl transition-opacity delay-150 duration-1000 group-hover:opacity-100 motion-reduce:transition-none" />
         {/* grain over the dark fade and glow (smooths their banding, like Home's posters), faded out before the screenshot */}

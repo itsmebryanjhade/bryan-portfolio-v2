@@ -26,7 +26,7 @@ export function NowStrip() {
         className="absolute -inset-4 -z-10 [mask-image:radial-gradient(ellipse_55%_58%_at_50%_50%,#000_45%,transparent_100%)]"
       >
         {/* The page grain, masked into the light only: specks knock out up to 35% of it, the dark stays clean. */}
-        <WaveField className="absolute inset-0 h-full w-full opacity-30 blur-[6px] [mask-image:var(--noise),linear-gradient(rgb(0_0_0/0.65),rgb(0_0_0/0.65))] sm:opacity-75" />
+        <WaveField className="absolute inset-0 h-full w-full opacity-30 blur-[6px] [mask-image:var(--noise),linear-gradient(rgb(0_0_0/0.65),rgb(0_0_0/0.65))] sm:opacity-75 in-data-[theme=light]:opacity-[0.12]!" />
       </div>
 
       <div className="flex flex-col gap-5 px-5 py-7 sm:min-h-[150px] sm:flex-row sm:items-start sm:justify-between sm:gap-6">

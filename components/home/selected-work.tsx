@@ -210,7 +210,7 @@ export function SelectedWork({ items, total }: { items: ShelfItem[]; total: numb
           <WaveField
             quiet="none"
             focus={active?.focus ?? null}
-            className="absolute inset-0 h-full w-full opacity-40 blur-[6px] [mask-image:var(--noise),linear-gradient(rgb(0_0_0/0.65),rgb(0_0_0/0.65))] sm:opacity-75"
+            className="absolute inset-0 h-full w-full opacity-40 blur-[6px] [mask-image:var(--noise),linear-gradient(rgb(0_0_0/0.65),rgb(0_0_0/0.65))] sm:opacity-75 in-data-[theme=light]:opacity-[0.12]!"
           />
         </div>
         {/* glow from the folder's mouth */}
@@ -222,7 +222,7 @@ export function SelectedWork({ items, total }: { items: ShelfItem[]; total: numb
         {/* ground shadow: a patch of floor under the folder, laid flat and turned like the folder so its near side reads bigger; it squashes with the bump */}
         <span
           aria-hidden="true"
-          className="spill-ground absolute -bottom-[34px] left-1/2 h-[260px] w-[540px] rounded-[50%] bg-[radial-gradient(closest-side,rgb(0_0_0/0.95),rgb(0_0_0/0.7)_38%,rgb(255_255_255/0.07)_68%,transparent)] blur-[8px]"
+          className="spill-ground absolute in-data-[theme=light]:opacity-45 -bottom-[34px] left-1/2 h-[260px] w-[540px] rounded-[50%] bg-[radial-gradient(closest-side,rgb(0_0_0/0.95),rgb(0_0_0/0.7)_38%,rgb(255_255_255/0.07)_68%,transparent)] blur-[8px]"
         />
         {/* folder back cover: stands behind the cards, leaning back a little, darker than the front */}
         <span
@@ -230,7 +230,7 @@ export function SelectedWork({ items, total }: { items: ShelfItem[]; total: numb
           className="spill-back absolute bottom-24 left-1/2 h-[304px] w-[392px] rounded-[18px] border border-white/15 bg-gradient-to-b from-[#303030] to-[#1a1a1a] shadow-[inset_0_1px_0_rgb(255_255_255/0.12)]"
         >
           {/* the folder tab, which is why the back cover stands taller than the front */}
-          <span className={`${MONO} absolute -top-[23px] left-2 flex h-6 items-center rounded-t-[10px] border border-b-0 border-white/15 bg-[#303030] px-3 italic text-[#9a9a9a]`}>
+          <span className={`spill-tab ${MONO} absolute -top-[23px] left-2 flex h-6 items-center rounded-t-[10px] border border-b-0 border-white/15 bg-[#303030] px-3 italic text-[#9a9a9a]`}>
             [Work]
           </span>
         </span>
@@ -288,14 +288,14 @@ export function SelectedWork({ items, total }: { items: ShelfItem[]; total: numb
           className="spill-front pointer-events-none absolute bottom-24 left-1/2 z-10 h-[176px] w-[392px] rounded-[18px] border border-white/10 bg-[rgb(24_24_24/0.62)] shadow-[0_40px_70px_-30px_rgba(0,0,0,0.9)] backdrop-blur-md"
         >
           {/* Shadow at the hinge: the cards darken where they go into the folder. */}
-          <span className="absolute inset-x-6 bottom-full h-10 bg-gradient-to-t from-black/40 to-transparent [mask-image:linear-gradient(90deg,transparent,#000_25%,#000_75%,transparent)]" />
+          <span className="spill-hinge absolute inset-x-6 bottom-full h-10 bg-gradient-to-t from-black/40 to-transparent [mask-image:linear-gradient(90deg,transparent,#000_25%,#000_75%,transparent)]" />
           {/* Lit top edge that breathes with the right-now card (its WaveField sets --breath on the host). */}
           <span
             className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent"
             style={{ opacity: "calc(0.35 + var(--breath, 1) * 0.65)", boxShadow: "0 0 calc(var(--breath, 0) * 10px) rgb(255 255 255 / 0.35)" }}
           />
           <span className="absolute inset-0 rounded-[18px] opacity-10 mix-blend-overlay [background-image:var(--noise)]" />
-          <span className={`${MONO} absolute -top-4 left-1/2 flex h-[50px] w-28 -translate-x-1/2 justify-center rounded-t-lg bg-[#e2e2e2] pt-[11px] text-[#333] [clip-path:polygon(0_0,100%_0,100%_60%,50%_100%,0_60%)]`}>
+          <span className={`spill-flap ${MONO} absolute -top-4 left-1/2 flex h-[50px] w-28 -translate-x-1/2 justify-center rounded-t-lg bg-[#e2e2e2] pt-[11px] text-[#333] [clip-path:polygon(0_0,100%_0,100%_60%,50%_100%,0_60%)]`}>
             Bryan
           </span>
           <span className={`${MONO} absolute bottom-4 left-5 text-[#7a7a7a]`}>Shipped</span>

@@ -205,7 +205,7 @@ export function CertShowcase({ certs, more }: { certs: Certification[]; more: nu
               transition: phase === "go" ? `${EASE} ${s * 90}ms` : "none",
               zIndex: s + 1,
             }}
-            className="absolute inset-0 origin-bottom rounded-[10px] bg-white p-1.5 shadow-[0_0_22px_rgba(0,0,0,0.5),0_30px_50px_-22px_rgba(0,0,0,0.95)] ring-1 ring-black/5 motion-reduce:transition-none!"
+            className="cert-card absolute inset-0 origin-bottom rounded-[10px] bg-white p-1.5 shadow-[0_0_22px_rgba(0,0,0,0.5),0_30px_50px_-22px_rgba(0,0,0,0.95)] ring-1 ring-black/5 motion-reduce:transition-none!"
           >
             <Print cert={certs[ci]} still={still} tone={s !== front ? "back" : touched ? "color" : "front"} />
           </div>

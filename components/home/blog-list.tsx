@@ -25,18 +25,18 @@ export function BlogList({ posts, total }: { posts: Post[]; total: number }) {
           alt={lead.imageAlt}
           fill
           sizes="(min-width: 768px) 704px, 100vw"
-          className="scale-[1.02] object-cover brightness-[.55] grayscale transition-[filter,scale] duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06] group-hover:brightness-[.6] group-hover:grayscale-[.6] motion-reduce:transition-none"
+          className="scale-[1.02] object-cover brightness-[.55] grayscale transition-[filter,scale] duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06] group-hover:brightness-[.6] group-hover:grayscale-[.6] motion-reduce:transition-none in-data-[theme=light]:brightness-105! in-data-[theme=light]:opacity-75"
         />
-        <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/0 from-20% to-black/95" />
+        <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/0 from-20% to-black/95 in-data-[theme=light]:bg-[linear-gradient(90deg,var(--color-panel)_25%,color-mix(in_oklab,var(--color-panel)_80%,transparent)_55%,transparent_85%),linear-gradient(to_bottom,transparent_35%,var(--color-panel)_92%)]" />
         <span className="absolute inset-x-5 bottom-5 block sm:inset-x-7 sm:bottom-6">
-          <span className="block mono-label text-white/60">
+          <span className="block mono-label text-white/60 in-data-[theme=light]:text-muted">
             Featured · {lead.date} · {readingTime(lead.slug)}
           </span>
-          <span className="mt-3 block max-w-[520px] text-[28px] font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-[40px] sm:leading-[1.02]">
+          <span className="mt-3 block max-w-[520px] text-[28px] font-semibold leading-[1.05] tracking-[-0.035em] text-white in-data-[theme=light]:text-fg sm:text-[40px] sm:leading-[1.02]">
             {lead.title}
             <Arrow />
           </span>
-          <span className="mt-2.5 line-clamp-2 block max-w-[500px] text-sm leading-6 text-white/70">
+          <span className="mt-2.5 line-clamp-2 block max-w-[500px] text-sm leading-6 text-white/70 in-data-[theme=light]:text-muted">
             {lead.summary}
           </span>
         </span>
