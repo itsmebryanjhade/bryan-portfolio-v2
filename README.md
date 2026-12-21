@@ -2,7 +2,7 @@
 
 My personal portfolio: the projects I've built, the tools I use, my certificates and a small blog.
 
-**Live:** [bryanjhadeebuan.sanx.dev](https://bryanjhadeebuan.sanx.dev)
+**Live:** [bryanjhadeebuan.dev](https://www.bryanjhadeebuan.dev)
 
 ## Built with
 
