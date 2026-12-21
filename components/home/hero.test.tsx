@@ -19,7 +19,7 @@ describe("Hero", () => {
 
   it("states the role and links to the about page", () => {
     render(<Hero />);
-    expect(screen.getByText("AI-Native Full-Stack Developer")).toBeInTheDocument();
+    expect(screen.getByText("Full-Stack & AI Developer")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /download resume/i })).toHaveAttribute("download");
     expect(screen.getByRole("link", { name: /more about me/i })).toHaveAttribute("href", "/about");
     expect(screen.queryByText(/HUMSS/)).toBeNull();

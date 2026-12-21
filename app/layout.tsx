@@ -11,15 +11,15 @@ const geistMono = JetBrains_Mono({ variable: "--font-geist-mono", subsets: ["lat
 const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], style: ["normal", "italic"] });
 
 const description =
-  "Bryan Jhade B. Ebuan is an AI-native full-stack developer and BS IT student in the Philippines, building web apps, AI tools and study apps like Omnave.";
+  "Bryan Jhade B. Ebuan is a full-stack and AI developer and BS IT student in the Philippines, building web apps, AI tools and study apps like Omnave.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Bryan Jhade B. Ebuan — AI-Native Full-Stack Developer", template: "%s — Bryan Jhade B. Ebuan" },
+  title: { default: "Bryan Jhade B. Ebuan — Full-Stack & AI Developer", template: "%s — Bryan Jhade B. Ebuan" },
   description,
-  openGraph: { type: "website", siteName: "Bryan Jhade", title: "Bryan Jhade B. Ebuan — AI-Native Full-Stack Developer", description },
+  openGraph: { type: "website", siteName: "Bryan Jhade", title: "Bryan Jhade B. Ebuan — Full-Stack & AI Developer", description },
   // The share image comes from app/opengraph-image.png and app/twitter-image.png (file conventions).
-  twitter: { card: "summary_large_image", title: "Bryan Jhade B. Ebuan — AI-Native Full-Stack Developer", description },
+  twitter: { card: "summary_large_image", title: "Bryan Jhade B. Ebuan — Full-Stack & AI Developer", description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

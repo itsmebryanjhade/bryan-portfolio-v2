@@ -33,7 +33,7 @@ describe("Sidebar header", () => {
 
   it("keeps the header clean: just the name, no role line", () => {
     render(<Sidebar onSearch={() => {}} />);
-    expect(screen.queryByText("AI-Native Full-Stack Developer")).toBeNull();
+    expect(screen.queryByText("Full-Stack & AI Developer")).toBeNull();
   });
 
 

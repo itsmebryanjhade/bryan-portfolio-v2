@@ -2,13 +2,13 @@ import type { Profile } from "./types";
 
 export const profile: Profile = {
   name: "Bryan Jhade B. Ebuan",
-  roleLine: "AI-Native Full-Stack Developer",
+  roleLine: "Full-Stack & AI Developer",
   intro: [
-    "I'm an aspiring ",
-    { pill: "AI software engineer", icon: "sparkles" },
-    " and currently an AI-native ",
+    "I'm a ",
     { pill: "full-stack", icon: "code" },
-    " developer. A first-year ",
+    " developer working toward becoming an ",
+    { pill: "AI software engineer", icon: "sparkles" },
+    ". A first-year ",
     { pill: "BS IT", icon: "monitor" },
     " student shipping web apps, mobile apps and ",
     { pill: "AI tools", icon: "sparkles" },
