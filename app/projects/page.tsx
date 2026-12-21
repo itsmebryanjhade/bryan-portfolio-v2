@@ -82,7 +82,7 @@ function PosterBanner({ item, n }: { item: ShelfItem; n: number }) {
   const web = item.actions.find((a) => a.kind === "web");
   const kase = item.actions.find((a) => a.kind === "case");
   return (
-    <div className={`lit group relative isolate mt-[52px] grid min-h-[200px] gap-7 rounded-card border border-border bg-card p-6 sm:pl-7 ${side ? "sm:grid-cols-[224px_1fr]" : "sm:grid-cols-[188px_1fr]"}`}
+    <div className={`lit group relative isolate mt-8 grid sm:mt-[52px] gap-4 rounded-card border border-border bg-card p-5 sm:min-h-[200px] sm:gap-7 sm:p-6 sm:pl-7 ${side ? "grid-cols-[124px_1fr] sm:grid-cols-[224px_1fr]" : "grid-cols-[100px_1fr] sm:grid-cols-[188px_1fr]"}`}
       style={{ "--glow": `rgb(${item.rgb.join(" ")})` } as React.CSSProperties}
     >
       <span aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden rounded-card">
@@ -99,10 +99,10 @@ function PosterBanner({ item, n }: { item: ShelfItem; n: number }) {
       <span aria-hidden="true" className="edge-sweep" />
       {/* The whole banner opens the project page; the badges sit above it and open their own links. */}
       <Link href={`/projects/${project.slug}`} aria-label={`${project.title}: project details`} className="absolute inset-0 rounded-card focus-visible:outline-offset-[-3px]" />
-      <span aria-hidden="true" className="pointer-events-none relative -mt-[78px] h-[150px] sm:mt-0 sm:h-auto">
+      <span aria-hidden="true" className="pointer-events-none relative">
         <span
           style={{ background: poster.tone, rotate: `${LEAN[n % LEAN.length]}deg` }}
-          className={`absolute left-0 top-0 overflow-hidden rounded-[10px] shadow-[0_22px_34px_-18px_rgba(0,0,0,0.95),inset_0_0_0_1px_rgba(255,255,255,0.08)] transition-[rotate,translate,box-shadow] duration-1000 ${ease} group-hover:!rotate-0 group-hover:-translate-y-2 group-hover:shadow-[0_40px_50px_-22px_#000] motion-reduce:transition-none sm:-top-[52px] ${side ? "h-[156px] w-[224px] sm:-left-1" : "h-[224px] w-[168px]"} ${poster.dark ? "text-[#f1f1f1]" : "text-[#151515]"}`}
+          className={`absolute left-0 top-0 overflow-hidden rounded-[10px] shadow-[0_22px_34px_-18px_rgba(0,0,0,0.95),inset_0_0_0_1px_rgba(255,255,255,0.08)] transition-[rotate,translate,box-shadow] duration-1000 ${ease} group-hover:!rotate-0 group-hover:-translate-y-2 group-hover:shadow-[0_40px_50px_-22px_#000] motion-reduce:transition-none -top-[34px] origin-top-left sm:-top-[52px] sm:scale-100 ${side ? "h-[156px] w-[224px] scale-[0.55] sm:-left-1" : "h-[224px] w-[168px] scale-[0.6]"} ${poster.dark ? "text-[#f1f1f1]" : "text-[#151515]"}`}
         >
           <Poster poster={poster} logo={item.logo} n={n + 1} />
         </span>
@@ -112,7 +112,7 @@ function PosterBanner({ item, n }: { item: ShelfItem; n: number }) {
           {isLive(project) && <StatusDot />}
           {item.meta}
         </p>
-        <h3 className="mt-2.5 text-[26px] font-semibold leading-tight tracking-[-0.035em] text-fg">{project.title}</h3>
+        <h3 className="mt-2 text-[21px] sm:mt-2.5 sm:text-[26px] font-semibold leading-tight tracking-[-0.035em] text-fg">{project.title}</h3>
         <p className="mt-2 max-w-[360px] text-sm leading-6 text-muted">{item.blurb}</p>
         {/* the same mono text links as Home's Selected work; above the banner's own link */}
         <p className="relative z-10 mt-auto flex gap-5 pt-5 mono-label text-fg/80">

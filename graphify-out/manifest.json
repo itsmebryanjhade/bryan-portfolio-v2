@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "app/page.tsx": {
-    "mtime": 1797751616.5824478,
-    "seen": 1797755319.7851987,
-    "ast_hash": "9e50907a2b0d5123a3b1115828f3e100",
+    "mtime": 1797788815.6755617,
+    "seen": 1797838605.4928,
+    "ast_hash": "717b843b694c902701a4891ff5cec421",
     "semantic_hash": ""
   },
   "eslint.config.mjs": {
@@ -216,9 +216,9 @@
     "semantic_hash": ""
   },
   "components/home/hero.tsx": {
-    "mtime": 1797781090.9061778,
-    "seen": 1797782418.1248078,
-    "ast_hash": "f240d550fb51d9434be5516c629705c6",
+    "mtime": 1797834941.2796211,
+    "seen": 1797838605.4929187,
+    "ast_hash": "5570743ed30577cdd0da152e9a029578",
     "semantic_hash": ""
   },
   "components/projects/project-card.test.tsx": {
@@ -606,9 +606,9 @@
     "semantic_hash": ""
   },
   "components/home/now-strip.tsx": {
-    "mtime": 1797744137.9071803,
-    "seen": 1797755319.7853148,
-    "ast_hash": "276974a57f2ed6889d293f237bba84ff",
+    "mtime": 1797837081.3224597,
+    "seen": 1797838605.4929354,
+    "ast_hash": "7b42cb032daf65857bed1b95aa2d6e31",
     "semantic_hash": ""
   },
   "content/blog/my-first-hackathon-solo.mdx": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "components/home/stack-logos.tsx": {
-    "mtime": 1797781090.9061778,
-    "seen": 1797782418.124821,
-    "ast_hash": "75dd67b9ee7565d2be3a2b3a4659acb1",
+    "mtime": 1797829165.5800376,
+    "seen": 1797838605.4929526,
+    "ast_hash": "e466b36bdaac9cdcd3f5f4d4e05917e8",
     "semantic_hash": ""
   },
   "components/home/wave-field.test.ts": {
