@@ -24,6 +24,9 @@ const homePosts = HOME_POSTS.map((slug) => posts.find((p) => p.slug === slug)).f
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+/** The hero portrait as a finished square (cropped, black and white), for the thumbnail beside Google results. */
+const portrait = `${SITE_URL}/images/bryan-jhade-ebuan.jpg`;
+
 /** Tells search engines who this site is about, so a name search can match it. */
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -32,6 +35,7 @@ const personJsonLd = {
   name: profile.name,
   alternateName: ["Bryan Jhade Ebuan", "Bryan Jhade Bugauisan-Ebuan"],
   url: SITE_URL,
+  image: portrait,
   jobTitle: profile.roleLine,
   email: `mailto:${profile.email}`,
   sameAs: profile.socials.map((s) => s.href),
@@ -49,13 +53,22 @@ const websiteJsonLd = {
   author: { "@id": `${SITE_URL}/#person` },
 };
 
+/** Google reads primaryImageOfPage when it picks a result's thumbnail. */
+const pageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  url: `${SITE_URL}/`,
+  about: { "@id": `${SITE_URL}/#person` },
+  primaryImageOfPage: { "@type": "ImageObject", url: portrait, width: 600, height: 600 },
+};
+
 export default async function Home() {
   // Same cached request as the GitHub section below, so this adds no extra fetch.
   const contributions = await fetchContributions();
   const activity = contributions ? { total: contributions.total, ...streaks(contributions.days) } : null;
   return (
     <div className={`${PAGE_FRAME} space-y-20`}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([websiteJsonLd, personJsonLd]).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([websiteJsonLd, personJsonLd, pageJsonLd]).replace(/</g, "\\u003c") }} />
       {/* no-enter: the hero builds up piece by piece itself (.rise), instead of arriving as one block. */}
       <div className="no-enter space-y-6">
         <Hero activity={activity} />
